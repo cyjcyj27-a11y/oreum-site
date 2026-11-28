@@ -119,6 +119,7 @@
     body.touch #title .go.start { padding: 8px 20px 10px; }
   }
   @media (orientation: landscape) and (max-width: 699px) { body.touch #title .goRow { left: calc(100% + 3vw); gap: 8px; } body.touch #title .go, body.touch #title .go.cont { font-size: 18px; letter-spacing: 3px; text-indent: 3px; } }
+  @media (min-height: 461px) { html[lang=en] #title h1 { font-size: min(11vw, 150px); } }
   @media (max-height: 460px) { #title { padding-top: 3vh; } #title h1 { font-size: clamp(60px, 14vh, 120px); } #title .goRow { bottom: 8vh; } #title .go { font-size: 22px; padding: 8px 28px 10px; } #title .best { bottom: calc(8vh + 66px); } }
 
   /* 게임오버 · 클리어 */

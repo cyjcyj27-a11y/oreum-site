@@ -104,7 +104,7 @@ body.touch .ab small{display:none}
 .btn.sub:active{box-shadow:0 1px 0 #1e4636}
 .btn.inf{font-family:'NG','Ria',sans-serif;font-size:34px;padding:6px 40px;background:linear-gradient(180deg,#ffe9a8,#ffc94d);color:#5a3a00;box-shadow:0 7px 0 #b8861a,0 14px 30px rgba(0,0,0,.3)}
 
-#title{justify-content:flex-start;padding-top:8vh;gap:8px}
+#title{justify-content:flex-start;padding-top:max(8vh,calc(var(--tb,62px) - 6px));gap:8px}
 #title h1{font-size:clamp(64px,min(13vw,19vh),150px);letter-spacing:.01em;transform:rotate(-2deg);animation:bob 2.4s ease-in-out infinite;-webkit-text-stroke:5px #16302a}
 #title h1 .t1{color:#ffe066}
 #title h1 .t2{color:#fff}
@@ -114,7 +114,7 @@ body.touch .ab small{display:none}
 @media (orientation:portrait){#title{padding-top:calc(var(--tb,100px) + 10px);transform-origin:50% 0}
   #title h1{font-size:clamp(54px,15vw,84px)}#title .btn{font-size:22px;padding:9px 30px;white-space:nowrap}#title .btn.sub{font-size:15px;padding:7px 22px}#title .best{font-size:15px}
   #title .btn.inf{font-size:28px;padding:5px 30px}}
-@media (orientation:landscape) and (max-height:500px){#title{padding-top:7vh;gap:6px}#title h1{font-size:clamp(56px,16vh,110px)}}
+@media (orientation:landscape) and (max-height:500px){#title{padding-top:max(7vh,calc(var(--tb,62px) - 6px));gap:6px}#title h1{font-size:clamp(56px,16vh,110px)}}
 
 #stage h1{font-size:clamp(70px,14vw,150px);color:#ffe066;animation:pop .35s ease-out}
 #stage .sub{font-size:clamp(22px,4vw,40px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);animation:pop .4s ease-out}

@@ -78,6 +78,7 @@ body{word-break:normal}
 </script>
 <link rel="stylesheet" href="/assets/langpick.css?v=1">
 <script src="/assets/langpick.js?v=1" defer></script>
+<style id="lg-mobile">@media (max-width:600px){h1 span{white-space:normal!important;overflow-wrap:anywhere}main table{display:block;max-width:100%;overflow-x:auto}}</style>
 </head>
 
 <body>
@@ -96,7 +97,11 @@ body{word-break:normal}
       <li><span>登録不要</span> 記録はブラウザに保存</li>
     </ul>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="/ja/">ゲーム</a>
+      <a class="navsearch" href="/ja/">SEARCH</a>
+      <a href="/ja/">GAMES</a>
+      <a href="/en/apps/">APPS</a>
+      <a href="/en/news/">NEWS</a>
+      <a href="/en/board/">COMMUNITY</a>
       <div class="langpick">
         <button type="button" class="langbtn" aria-label="言語を選ぶ Language" aria-haspopup="true" aria-expanded="false"></button>
         <div class="langmenu" hidden>
@@ -174,5 +179,6 @@ body{word-break:normal}
 </script>
 <script src="/assets/mail.js" defer></script>
 <script src="/assets/install.js?v=7" defer></script>
+<script src="/assets/search.js?v=69" defer></script>
 </body>
 </html>

@@ -78,6 +78,7 @@
   #over .stage { margin-bottom: 6px; opacity: .9; }
   #stageH { font-family: 'Ria', sans-serif; font-weight: 900; letter-spacing: 2px; }
   #title .best { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(12vh + 84px); font-size: 16px; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  @media (orientation: landscape) and (max-height: 520px) { #title { padding-top: 3vh; } #title h1 { font-size: max(30px, min(9vw, 11vh)); } html[lang=pt-BR] #title h1 { font-size: max(28px, min(7vw, 10.5vh)); } }   /* 낮은 가로 화면: 두 줄 제목이 STAGE 줄 위에서 끝나게 */
 
   /* 클리어 */
   #over { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(20,14,8,.5); opacity: 0; pointer-events: none; transition: opacity 1.2s; text-align: center; text-shadow: 0 2px 12px rgba(0,0,0,.7); z-index: 10; }

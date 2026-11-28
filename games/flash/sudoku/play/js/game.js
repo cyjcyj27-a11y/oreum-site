@@ -224,6 +224,15 @@
 
   // ---------- 화면 배치 ----------
   function topH() { var tb = $('topbar'); return tb ? tb.getBoundingClientRect().height : 50; }
+  // 되돌리기·지우개·메모 줄의 본래 너비
+  function toolsW() {
+    var t = $('tools'); if (!t) return 0;
+    var keep = t.style.cssText;
+    t.style.cssText = 'display:grid;visibility:hidden;left:0;top:0;width:auto;grid-template-columns:auto auto auto;transform:none;';
+    var w = t.getBoundingClientRect().width;
+    t.style.cssText = keep;
+    return w;
+  }
   function layout() {
     W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2.5);
     cv.width = W * DPR | 0; cv.height = H * DPR | 0;
@@ -244,7 +253,9 @@
       pad.style.cssText = 'left:' + ((W - (kw * 9 + gap * 8)) / 2) + 'px;top:' + (ty + toolsH + 10) + 'px;grid-template-columns:repeat(9,' + kw + 'px);grid-auto-rows:' + kh + 'px;gap:' + gap + 'px;';
       L.kfont = Math.min(34, kw * 0.82);
     } else {
-      var PW = Math.min(460, Math.max(270, W * 0.33)), g2 = Math.max(8, PW * 0.03), tsc = Math.min(1.45, Math.max(1, PW / 320)), toolsH2 = 54 * tsc;
+      var PW = Math.min(460, Math.max(270, W * 0.33)), g2 = Math.max(8, PW * 0.03), tsc = Math.min(1.45, Math.max(1, PW / 320)), tw = toolsW();
+      if (tw > 0) tsc = Math.min(tsc, (PW - 6) / tw); // 단추 줄이 판 쪽으로 넘치지 않게 줄인다
+      var toolsH2 = 54 * tsc;
       var availH2 = H - top - 12;
       var S2 = Math.min(availH2 / KY, (W - 44 - PW) / KX, 660);
       var kh2 = Math.min(130, (Math.min(availH2, S2 * KY) - toolsH2 - 14 - g2 * 2) / 3);

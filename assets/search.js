@@ -1,13 +1,21 @@
 // 상단 메뉴 SEARCH — 게임·앱 이름으로 찾기 (사장님 2026-09-30 "게임즈 앞에 메뉴로 넣어")
 // 목록은 search-index.js (make-search.py 가 목록 페이지 카드에서 만든다). 메뉴를 처음 누를 때 읽는다.
-// 이름·다른 언어 이름·분류 글자로 찾고, 한글은 초성(ㅂㄹ → 볼링)으로도 찾는다.
+// 페이지 언어(ko·en·zh·ja·pt·ru)의 목록을 쓴다. 이름·다른 언어 이름·분류 글자로 찾고, 한글은 초성(ㅂㄹ → 볼링)으로도 찾는다.
 (function () {
-  var IDX_V = 66;   // search-index.js 를 새로 만들면 하나 올린다
+  var IDX_V = 67;   // search-index.js 를 새로 만들면 하나 올린다
   var btn = document.querySelector('.nav .navsearch');
   if (!btn) return;
-  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
-  var T = EN ? { ph: 'Search games', none: 'No results', close: 'Clear' }
-             : { ph: '게임 검색', none: '검색 결과가 없습니다', close: '지우기' };
+  var LG = (document.documentElement.lang || 'ko').slice(0, 2);
+  var TT = {
+    ko: { ph: '게임 검색', none: '검색 결과가 없습니다', close: '지우기' },
+    en: { ph: 'Search games', none: 'No results', close: 'Clear' },
+    zh: { ph: '搜索游戏', none: '没有找到结果', close: '清除' },
+    ja: { ph: 'ゲームを検索', none: '見つかりませんでした', close: '消す' },
+    pt: { ph: 'Buscar jogos', none: 'Nenhum resultado', close: 'Limpar' },
+    ru: { ph: 'Поиск игр', none: 'Ничего не найдено', close: 'Очистить' }
+  };
+  if (!TT[LG]) LG = 'en';
+  var T = TT[LG];
   var list = null, loading = false, panel, input, box, sel = -1, shown = [];
 
   var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -30,7 +38,7 @@
     s.src = '/assets/search-index.js?v=' + IDX_V;
     s.onload = function () {
       var d = window.OREUM_SEARCH || {};
-      list = (EN ? d.en : d.ko) || [];
+      list = d[LG] || d.en || [];
       list.forEach(function (c) {
         c._n = norm(c.n); c._o = norm(c.o) + ' ' + norm(c.a); c._a = norm(c.a); c._t = norm(c.t);
         c._c = norm(cho(c.n)) + ' ' + norm(cho(c.a || ''));

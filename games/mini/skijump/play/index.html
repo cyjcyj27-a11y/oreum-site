@@ -62,6 +62,15 @@
 /* 시작 화면 스키어 */
   #hero{display:block;width:clamp(136px,38vw,206px);height:auto;margin:0 auto -10px}
   #hero[hidden]{display:none}
+  /* 낮은 화면(폰 가로): 위 단추 줄 아래부터 쌓고, 넘치면 위가 잘리지 않게 한다 */
+  @media (max-height:520px){
+    #veil{padding-top:54px;justify-content:center;justify-content:safe center}
+    #hero{width:auto;height:min(24dvh,96px);margin-bottom:-4px}
+    #title{white-space:nowrap;font-size:min(clamp(40px,13vw,72px),calc((min(100vw,56.25dvh) - 52px) / 4.2))}
+    #title small{margin-top:6px}
+    #lead{margin-top:8px}
+    #go{margin-top:14px}
+  }
 
   /* ── 판 고르기 ── */
   #pick{position:absolute;inset:0;display:flex;flex-direction:column;

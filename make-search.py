@@ -19,7 +19,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = {
     "ko": [("games/index.html", ["CARDS", "FLASH", "MINI"]), ("apps/index.html", None)],
     "en": [("en/games/index.html", ["CARDS", "FLASH", "MINI"]), ("en/apps/index.html", None)],
+    # 중국어·일본어·포르투갈어·러시아어: 그 언어 대문의 게임 카드 + 영어 앱 카드(앱은 번역판이 없다) (2026-11-29)
+    "zh": [("zh/index.html", None), ("en/apps/index.html", None)],
+    "ja": [("ja/index.html", None), ("en/apps/index.html", None)],
+    "pt": [("pt/index.html", None), ("en/apps/index.html", None)],
+    "ru": [("ru/index.html", None), ("en/apps/index.html", None)],
 }
+OTHER = ("zh", "ja", "pt", "ru")
 
 CARD = re.compile(
     r'<a class="mini" href="(?P<u>[^"]+)"[^>]*>.*?<img src="(?P<img>[^"]+)".*?'   # [^>]*: NEW 표시(data-new="…")가 붙은 카드도 읽는다(10/7 피아노 카드가 빠졌다)
@@ -50,7 +56,7 @@ EXTRA = {"ko": [
     {"u": "/apps/simri/age/", "n": "정신연령테스트", "t": "20문항으로 보는 내 마음 나이", "i": "/assets/simri-age-og.webp?v=1"},
     {"u": "/apps/simri/love/", "n": "연애테스트", "t": "애착 유형 연애심리테스트", "i": "/assets/simri-love-og.webp?v=1"},
     {"u": "/apps/simri/job/", "n": "직업적성테스트", "t": "홀랜드 6유형 · 나에게 맞는 직업", "i": "/assets/simri-job-og.webp?v=1"},
-], "en": []}
+], "en": [], "zh": [], "ja": [], "pt": [], "ru": []}
 
 
 def read(path):
@@ -91,17 +97,25 @@ def cards(lang):
 def pair_key(u):
     # 한·영 짝 맞추기: /en 을 떼고, 사주는 한국어가 /saju/ 영어가 /apps/saju/
     k = u.split("?")[0]
-    k = k[3:] if k.startswith("/en/") else k
+    k = re.sub(r"^/(en|zh|ja|pt|ru)/", "/", k)
+    k = k.split("play/")[0]
     return "/saju/" if k == "/apps/saju/" else k
 
 
 def main():
-    data = {"ko": cards("ko"), "en": cards("en")}
+    data = {lang: cards(lang) for lang in SOURCES}
     names = {lang: {pair_key(c["u"]): c["n"] for c in data[lang]} for lang in data}
     for lang, other in (("ko", "en"), ("en", "ko")):
         for c in data[lang]:
             o = names[other].get(pair_key(c["u"]))
             if o and o != c["n"]:
+                c["o"] = o
+    # 다른 네 언어: 영어·한국어 이름으로 쳐도 찾히게 o 에 둘 다 붙인다(화면엔 안 보임)
+    for lang in OTHER:
+        for c in data[lang]:
+            k = pair_key(c["u"])
+            o = " ".join(x for x in (names["en"].get(k), names["ko"].get(k)) if x and x != c["n"])
+            if o:
                 c["o"] = o
     js = "/* make-search.py 가 만든 파일. 손으로 고치지 말 것 */\nwindow.OREUM_SEARCH=" + \
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"

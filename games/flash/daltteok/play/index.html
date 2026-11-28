@@ -69,7 +69,7 @@ body:not(.playing) #bot{display:none}
 
 /* ---------- 타이틀 ---------- */
 .scr{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-#title{justify-content:flex-start;padding-top:9vh;gap:1.9vh}
+#title{justify-content:flex-start;padding-top:max(9vh,calc(52px + env(safe-area-inset-top)));gap:1.9vh}
 #title h1{font-family:'Tokki','Ria',sans-serif;font-weight:400;text-align:center;line-height:1.02;color:#fff3b0;
   font-size:min(calc(var(--col) * .2),13vh);-webkit-text-stroke:min(calc(var(--col) * .028),12px) var(--deep);paint-order:stroke fill;
   text-shadow:0 .07em 0 var(--deep),0 .16em .25em rgba(0,0,20,.5)}

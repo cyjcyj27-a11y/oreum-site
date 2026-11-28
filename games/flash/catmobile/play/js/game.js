@@ -10,6 +10,7 @@
     document.documentElement.lang = 'en';
     document.title = 'Game for Cat';
     document.getElementById('h1').innerHTML = 'GAME<br>FOR CAT';
+    document.getElementById('sndTog').title = 'Sound effects';
   }
   var ZH = !EN && new URLSearchParams(location.search).get('lang') === 'zh';
   if (ZH) {
@@ -50,6 +51,7 @@
       (L3 === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' : '');
     document.head.appendChild(lst);
   }
+  document.getElementById('sndTog').setAttribute('aria-label', document.getElementById('sndTog').title);
 
   var cv = document.getElementById('c'), ctx = cv.getContext('2d');
   var W = 0, H = 0, DPR = 1;

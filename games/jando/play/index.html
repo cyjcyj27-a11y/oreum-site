@@ -100,6 +100,7 @@
   #title { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 5vh; background: linear-gradient(180deg, rgba(20,14,10,0) 45%, rgba(20,14,10,.38) 100%); transition: opacity 1s; z-index: 10; }
   #title.hide { opacity: 0; pointer-events: none; }
   #title .btns { display: flex; gap: 14px; margin-bottom: 18px; }
+  html[lang=en] #title h1 { font-size: min(8.5vw, 150px); }
   #title h1 { margin: 0; font-family: 'Climate', sans-serif; font-weight: 400; font-size: min(15vw, 150px); line-height: 1; letter-spacing: 2px; white-space: nowrap; color: var(--lac); -webkit-text-stroke: 7px var(--gold); paint-order: stroke fill; text-shadow: 0 6px 0 var(--lac-edge), 0 10px 30px rgba(0,0,0,.45); }
 
   /* 튜토리얼 한 줄 (돌판) */
@@ -132,6 +133,7 @@
     #title { justify-content: flex-end; padding-bottom: 3vh; }
     #title .btns { margin-bottom: 3vh; }
     #title h1 { font-size: 19vh; -webkit-text-stroke: 5px var(--gold); }
+    html[lang=en] #title h1 { font-size: min(8.5vw, 19vh); }
     .btn { font-size: 5.4vh; padding: 2.4vh 6vh 2.1vh; }
     .btn.stone { font-size: 4.4vh; padding: 2vh 4.6vh 1.8vh; }
     #title { padding-bottom: 2vh; } #title .btns { position: absolute; bottom: 30vh; margin: 0; }

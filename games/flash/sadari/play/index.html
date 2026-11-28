@@ -157,7 +157,7 @@
     #doodle { width: 42vw; height: 64vh; flex: none; min-height: 0; }
     #title .side { flex-direction: column-reverse; }
     #title .mk { margin: 0 0 18px; }
-    #logo { font-size: 17vh; margin: 0 0 24px; }
+    #logo, body.en #logo { font-size: min(17vh, calc((58vw - 80px) / 5.6)); margin: 0 0 24px; }
     html[lang=ru] #logo, html[lang=pt-BR] #logo { font-size: 13vh; }
     #toast { bottom: 30px; }
     #res { padding: 14px 20px 10px; }
