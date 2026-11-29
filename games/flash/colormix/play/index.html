@@ -218,6 +218,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:'Pj',sans-serif;color
   .stat{height:30px;font-size:15px}
   .tog{width:36px;height:36px}
 }
+/* ja·pt·ru narrow portrait: sheet header buttons go on their own row when the title and buttons do not fit side by side */
+@media (max-width:560px){ html:is([lang=ja],[lang=pt-BR],[lang=ru]) .hd{flex-wrap:wrap;row-gap:8px} html:is([lang=ja],[lang=pt-BR],[lang=ru]) .hd .hb{flex-wrap:wrap;gap:12px 18px;padding-right:0;margin-left:auto} }
 </style>
 </head>
 <body>
@@ -276,7 +278,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:'Pj',sans-serif;color
 <script src="js/data.js?v=2"></script>
 <script src="js/audio.js?v=1"></script>
 <script src="js/art.js?v=2"></script>
-<script src="js/game.js?v=12"></script>
+<script src="js/game.js?v=13"></script>
 <script src="/assets/visit.js?v=21" defer></script>
 <script src="/assets/game-events.js?v=4" defer></script>
 </body>

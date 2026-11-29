@@ -20,7 +20,8 @@
       : "local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
     const js = document.createElement('style');
     js.textContent = ['Pretendard Variable', 'Pretendard', 'Ria', 'Nanum Pen Script'].map(f => `@font-face{font-family:'${f}';src:${jf};unicode-range:${ur}}`).join('') +
-      (LX === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' : '');
+      (LX === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' : '') +
+      '#scene-title h1{font-size:clamp(50px,7.2vw,150px);line-height:1.12;margin-top:.1em}';
     document.head.appendChild(js);
     document.querySelectorAll('[data-en]').forEach(e => { const k = e.innerHTML.trim(); if (ZH[k]) e.innerHTML = ZH[k]; });
     document.querySelectorAll('[data-en-ph]').forEach(e => { if (ZH[e.placeholder]) e.placeholder = ZH[e.placeholder]; });

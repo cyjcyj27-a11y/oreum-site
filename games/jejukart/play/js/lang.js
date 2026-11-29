@@ -177,7 +177,7 @@
     '드리프트 달인': 'Mestre do Drift', '번개 뒷발': 'Pulo Relâmpago', '튼튼한 몸': 'Casca Grossa', '꼬리 바람': 'Vento de Cauda',
     '드리프트 부스트가 1.5배 빨리 모여요': 'O boost de drift carrega 1,5x mais rápido',
     '↑↑ 부스터를 6초마다 쓸 수 있어요 (다른 선수는 10초)': 'Boost ↑↑ a cada 6 segundos (outros: 10)',
-    '아이템에 맞아도 금방 털고 일어나요 (도는 시간·느려지는 시간 절반)': 'Se recupera rápido dos golpes (metade do tempo girando e lento)',
+    '아이템에 맞아도 금방 털고 일어나요 (도는 시간·느려지는 시간 절반)': 'Levanta rápido após golpes (giro e lentidão pela metade)',
     '최고 속도가 6% 더 빨라요': 'Velocidade máxima +6%',
     '무한 모드': 'INFINITO',
     '조향': 'VIRAR', '가속': 'ACELERAR', '브레이크': 'FREIO', '드리프트': 'DRIFT', '아이템': 'ITEM',

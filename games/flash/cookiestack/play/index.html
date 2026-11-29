@@ -237,14 +237,16 @@ body.touch .keys{display:none}
 <script src="js/audio.js?v=7"></script>
 <script src="js/how.js?v=2"></script>
 <script src="js/card.js?v=5"></script>
-<script src="js/ui.js?v=4"></script>
+<script src="js/ui.js?v=5"></script>
 <script src="js/game.js?v=5"></script>
 <script>
 if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
 if (window.EN) { const l = document.getElementById('logo'); l.innerHTML = '<i>COO</i><i>KIE</i><i>STA</i><i>CK</i>'; l.style.fontSize = 'clamp(48px,13vw,110px)'; }
 if (window.ZH) { const l = document.getElementById('logo'); l.innerHTML = '<i>饼</i><i>干</i><i>叠</i><i>叠</i><i style="--c:#ffa23a;--d:#c05a08;animation-delay:.6s;transform:rotate(-4deg)">乐</i>'; l.style.fontSize = 'clamp(54px,15vw,120px)'; }
 if (window.LG3 === 'ja') { const l = document.getElementById('logo'); l.innerHTML = '<i>クッ</i><i>キー</i><i>積</i><i>み</i>'; l.style.fontSize = 'clamp(48px,13vw,110px)'; }
-if (window.LG3 === 'pt' || window.LG3 === 'ru') { const l = document.getElementById('logo'); l.innerHTML = window.LG3 === 'pt' ? '<i>TORRE</i><i>DE</i><i>COOKIES</i>' : '<i>БАШНЯ</i><i>ИЗ</i><i>ПЕЧЕНЬЯ</i>'; l.style.cssText = 'font-size:clamp(40px,10vw,92px);flex-wrap:wrap;justify-content:center;gap:0 .25em;max-width:94vw'; }
+if (window.LG3 === 'pt' || window.LG3 === 'ru') { const l = document.getElementById('logo'); l.innerHTML = window.LG3 === 'pt' ? '<i>TORRE</i><i>DE</i><i>COOKIES</i>' : '<i>БАШНЯ</i><i>ИЗ</i><i>ПЕЧЕНЬЯ</i>'; l.style.cssText = 'font-size:clamp(40px,10vw,92px);flex-wrap:wrap;justify-content:center;gap:.06em .25em;max-width:94vw;line-height:1.08';
+  const fitLogo = () => { if (innerHeight > 480) { l.style.flexWrap = 'wrap'; l.style.fontSize = 'clamp(40px,10vw,92px)'; return; } l.style.flexWrap = 'nowrap'; let fs = innerHeight * 0.2; l.style.fontSize = fs + 'px'; while (fs > 18 && l.scrollWidth > innerWidth * 0.92) { fs -= 2; l.style.fontSize = fs + 'px'; } };
+  fitLogo(); addEventListener('resize', fitLogo); document.fonts && document.fonts.ready.then(fitLogo); }
 GAME.init();
 UI.init();
 </script>

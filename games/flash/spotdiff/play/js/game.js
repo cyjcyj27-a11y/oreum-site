@@ -49,7 +49,7 @@
     if (JA) {
       src = "local('Hiragino Sans'),local('Hiragino Kaku Gothic ProN'),local('Yu Gothic UI'),local('Yu Gothic'),local('Yu Gothic Medium'),local('YuGothic-Medium'),local('Yu Gothic Regular'),local('YuGothic-Regular'),local('Yu Gothic Bold'),local('YuGothic-Bold'),local('MS PGothic'),local('MS Gothic'),local('Meiryo'),local('Noto Sans JP'),local('Noto Sans CJK JP'),local('Source Han Sans JP')";
       ur = 'U+2E80-2FFF,U+3000-30FF,U+31F0-31FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF';
-      extra = 'html[lang=ja] *{word-break:normal!important}';
+      extra = 'html[lang=ja] *{word-break:normal!important}html[lang=ja] #title h1{font-size:min(12vw,22vh)}';
     } else {
       src = "local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
       ur = 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';

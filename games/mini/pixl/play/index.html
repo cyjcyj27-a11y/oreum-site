@@ -79,6 +79,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
   .lev span{font-size:14.5px}
   .lev em{font-size:9.5px;letter-spacing:0}
 }
+/* 러시아어: 'N деталей' 가 좁은 칸을 넘으면 수와 낱말을 두 줄로 */
+@media(max-width:560px){ html[lang=ru] .lev span{white-space:normal;word-spacing:100vw;line-height:1.1;font-size:14px} }
 .lev[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
 .lev[aria-pressed=true] b,.lev[aria-pressed=true] span,.lev[aria-pressed=true] em{color:#221a0d}
 .lev[aria-pressed=true] em{opacity:.72}

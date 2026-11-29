@@ -590,11 +590,24 @@
 
   // ── 게임 설명(처음 START 때 한 번, 게임 중엔 ? 단추) — 2026-10-12 사장님 "게임설명이 첨에 있어야될거같애"
   let howRun = false;
+  // ja/pt/ru: shrink the step texts (then the pictures) until the how-to sheet fits without cutting
+  function fitHow() {
+    if (!['ja', 'pt-BR', 'ru'].includes(document.documentElement.lang)) return;
+    const sh = document.querySelector('#how .sheet'), ps = [...sh.querySelectorAll('.step p')], cs = [...sh.querySelectorAll('.step canvas')];
+    ps.forEach((e) => { e.style.fontSize = ''; }); cs.forEach((e) => { e.style.height = ''; });
+    const over = () => sh.scrollHeight > sh.clientHeight + 1;
+    const f0 = parseFloat(getComputedStyle(ps[0]).fontSize);
+    for (let k = 0.96; over() && k >= 0.76; k -= 0.04) ps.forEach((e) => { e.style.fontSize = (f0 * k) + 'px'; });
+    const h0 = cs[0].getBoundingClientRect().height, side = getComputedStyle(cs[0]).flexBasis !== 'auto';
+    if (!side) for (let k = 0.92; over() && k >= 0.6; k -= 0.04) cs.forEach((e) => { e.style.height = (h0 * k) + 'px'; e.style.width = 'auto'; });
+  }
+  addEventListener('resize', () => { if (!$('how').classList.contains('hide')) fitHow(); });
   function openHow(then, only4) {
     $('title').classList.add('hide');
     open('how'); howRun = true;
     document.querySelector('#how .steps').classList.toggle('one', !!only4);
     document.querySelector('#how h2').textContent = only4 ? 'ITEM' : 'HOW TO PLAY';
+    fitHow(); setTimeout(fitHow, 400); if (document.fonts) document.fonts.ready.then(fitHow);
     const cvs = [...document.querySelectorAll('#how .step canvas')], t0 = performance.now();
     const big = document.createElement('canvas'); big.width = PW; big.height = PH;
     const loop = (now) => {

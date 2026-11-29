@@ -232,6 +232,10 @@
   #ending #endStat { font-size: 19px; line-height: 1.7; opacity: .9; margin: 0 0 24px; }
   #ending button { padding: 12px 30px; border-radius: 999px; border: 1px solid #ffd27a; background: rgba(255,210,122,.15); color: #ffd27a; font-family: inherit; font-size: 20px; touch-action: manipulation; }
   @media (max-height: 520px) { #ending h2 { font-size: 46px; } #ending .sub { font-size: 18px; margin-bottom: 8px; } #ending #endStat { font-size: 15px; margin-bottom: 12px; } #boost { bottom: 30%; } body.touch #bo { right: calc(186px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); } }
+  /* ja·pt·ru: long center messages wrap inside the screen instead of running off both edges */
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) #msg { width: max-content; max-width: 94vw; white-space: normal; box-sizing: border-box; }
+  /* ja·pt·ru narrow portrait: smaller top-bar buttons so the second row stays on one line */
+  @media (max-width: 700px) { html:is([lang=ja],[lang=pt-BR],[lang=ru]) #topbar .tog { width: 32px; height: 32px; font-size: 15px; } html:is([lang=ja],[lang=pt-BR],[lang=ru]) #topbar .tog.dexb { width: auto; padding: 0 8px; font-size: 12px; letter-spacing: 0; } html:is([lang=ja],[lang=pt-BR],[lang=ru]) #topbar { gap: 4px; } }
 </style>
 </head>
 <body>
@@ -374,6 +378,20 @@ if (EN_MODE) {
 <script src="js/delivery.js?v=212"></script>
 <script src="js/extra.js?v=6"></script>
 <script src="js/game.js?v=217"></script>
+<script>
+// ja/pt/ru narrow screens: shrink the top-bar buttons until the sound button stays on the same row as pause
+(function () {
+  if (!/^(ja|pt-BR|ru)$/.test(document.documentElement.lang)) return;
+  var bar = document.getElementById('topbar'), a = document.getElementById('btnPause'), b = document.getElementById('btnSfx');
+  var els = [document.getElementById('btnDex'), a, document.getElementById('btnMusic'), b];
+  function fit() {
+    els.forEach(function (e) { e.style.zoom = ''; });
+    if (innerWidth > 700) return;
+    for (var z = 0.96; z >= 0.72 && b.offsetTop > a.offsetTop + 4; z -= 0.04) els.forEach(function (e) { e.style.zoom = z; });
+  }
+  addEventListener('resize', fit); new MutationObserver(fit).observe(bar, { attributes: true, attributeFilter: ['class'] }); setTimeout(fit, 500);
+})();
+</script>
 <script src="/assets/touchlock.js?v=1"></script>
 <script src="/assets/visit.js?v=21" defer></script>
 <script src="/assets/game-events.js?v=4" defer></script>

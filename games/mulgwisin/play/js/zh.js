@@ -379,7 +379,7 @@
     document.title = 'Mulgwisin — Oreum Games';
     const lf = "local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
     const ur = 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
-    st.textContent = ['Griun', 'Ria', 'Dokdo'].map(f => `@font-face{font-family:'${f}';src:${lf};unicode-range:${ur}}`).join('') + '#menu .tab,.tbtn,#title .go{white-space:nowrap}.tbtn{letter-spacing:0}@media (min-height:461px){#title h1{font-size:min(12vw,150px)}}';
+    st.textContent = ['Griun', 'Ria', 'Dokdo'].map(f => `@font-face{font-family:'${f}';src:${lf};unicode-range:${ur}}`).join('') + '#menu .tab,.tbtn,#title .go{white-space:nowrap}.tbtn{letter-spacing:0}@media (min-height:461px){#title h1{font-size:min(9.4vw,150px)}}';
   }
   document.head.appendChild(st);
   // swap the Korean text of fixed page elements

@@ -277,6 +277,9 @@ body.shot #introv { display: none !important; }
   html[lang=ja] body.touch #horn, html[lang=ja] body.touch #foot.show { font-size: 15px; }
   html[lang=pt-BR] body.touch #horn, html[lang=pt-BR] body.touch #foot.show, html[lang=ru] body.touch #horn, html[lang=ru] body.touch #foot.show { font-size: 12px; }
   html[lang=ru] body.touch #brake { font-size: 14px; }
+  /* 포르투갈어·러시아어: 첫 화면 이어하기·시작 단추가 길어 폰 가로에서 단추 테·조이스틱에 닿지 않게 */
+  html[lang=pt-BR] #title .go, html[lang=ru] #title .go { letter-spacing: 3px; }
+  @media (max-height: 560px) { html[lang=pt-BR] #title .go, html[lang=ru] #title .go { font-size: 27px; gap: 14px; } html[lang=pt-BR] #title .gob, html[lang=ru] #title .gob { padding: 7px 20px 7px 23px; } }
 </style>
 </head>
 <body>

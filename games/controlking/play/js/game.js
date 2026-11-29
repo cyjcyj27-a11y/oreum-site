@@ -598,7 +598,7 @@
       : "local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
     const ur = JA ? 'U+2E80-2FFF,U+3000-30FF,U+31F0-31FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF' : 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
     const js = document.createElement('style');
-    js.textContent = ['Ria', 'TitleF'].map(n => "@font-face{font-family:'" + n + "';src:" + jf + ';unicode-range:' + ur + '}').join('') + (JA ? 'html[lang=ja] *{word-break:normal!important}@media (max-width:420px){html[lang=ja] .zrow{font-size:14px}}' : '');
+    js.textContent = ['Ria', 'TitleF'].map(n => "@font-face{font-family:'" + n + "';src:" + jf + ';unicode-range:' + ur + '}').join('') + (JA ? 'html[lang=ja] *{word-break:normal!important}@media (max-width:420px){html[lang=ja] .zrow{font-size:14px}}' : '') + (RU ? '@media (max-height:480px){html[lang=ru] #title h1{font-size:15.5vh}}' : '');
     document.head.appendChild(js);
     $('tH').textContent = LT[2]; $('bNew').textContent = LT[3]; $('bResume').textContent = LT[4]; $('bMap').textContent = LT[5];
     $('bHome').textContent = LT[6]; $('mapH').textContent = LT[7]; $('bMapX').textContent = LT[8]; $('askN').textContent = LT[9]; $('askY').textContent = LT[10];

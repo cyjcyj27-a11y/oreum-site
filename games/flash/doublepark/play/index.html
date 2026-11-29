@@ -158,6 +158,20 @@ body[data-mode=title] #ov{align-items:flex-end;background:linear-gradient(rgba(2
   .row{gap:6px}.row .btn{padding:8px 4px;font-size:min(17px,4.4vw)}.row .btn.main{font-size:min(20px,5.2vw)}
   .clr .row{flex-wrap:wrap}.clr .row .btn.main{order:-1;flex:1 0 100%;max-width:none}.clr .row .btn{flex:1 1 40%;max-width:none}
 }
+/* ja/pt/ru: the ending headline may wrap instead of running past the card */
+html:is([lang=ja],[lang=pt-BR],[lang=ru]) .end.card h2{white-space:normal;font-size:clamp(18px,4.6vw,26px);line-height:1.15}
+/* ja/pt/ru landscape: longer labels — tighter stat row so the clock stays inside the panel */
+@media (min-aspect-ratio:6/5){
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat{gap:6px}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat i{display:none}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat .k{letter-spacing:0}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat .v.clk{font-size:16px}
+}
+@media (min-aspect-ratio:6/5) and (max-height:480px){
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat{gap:4px}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat .k{font-size:9px}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .stat .v.clk{font-size:15px}
+}
 </style>
 </head>
 <body data-mode="title">

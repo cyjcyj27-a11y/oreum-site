@@ -48,7 +48,7 @@
       document.body.classList.add('en');
       var lf = "local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
       var lr = 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
-      xst.textContent = "@font-face{font-family:'Griun';src:" + lf + ";unicode-range:" + lr + "}@font-face{font-family:'Ria';src:" + lf + ";unicode-range:" + lr + "}";
+      xst.textContent = "@font-face{font-family:'Griun';src:" + lf + ";unicode-range:" + lr + "}@font-face{font-family:'Ria';src:" + lf + ";unicode-range:" + lr + "}@media (max-width:480px){#title .tag{letter-spacing:4px}}";
     }
     document.head.appendChild(xst);
     $('title').querySelector('h1').textContent = JA ? 'フィンガーキック' : 'FINGER KICK';

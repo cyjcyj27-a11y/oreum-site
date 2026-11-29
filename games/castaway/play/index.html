@@ -81,6 +81,13 @@
   /* en·ja·pt·ru: 좁은 화면에서 타이틀 단추를 줄여 한 줄에 두고 물고기 단추와 겹치지 않게, 원형 단추 글자도 줄임 */
   @media (max-width: 900px), (max-height: 520px) { html[lang=en] #title .go, html[lang=ja] #title .go, html[lang=pt-BR] #title .go, html[lang=ru] #title .go { font-size: 22px; letter-spacing: 4px; text-indent: 4px; padding: 10px 24px 12px; white-space: nowrap; } html[lang=pt-BR] .tbtn, html[lang=ru] .tbtn { font-size: 13px; letter-spacing: 0; } }
 
+  /* ja·pt·ru narrow portrait: both title buttons smaller so they fit side by side, fish counter moved above them */
+  @media (max-width: 520px) { html:is([lang=ja],[lang=pt-BR],[lang=ru]) #title .goRow { gap: 10px; padding: 0 10px; } html:is([lang=ja],[lang=pt-BR],[lang=ru]) #title .go { font-size: 16px; letter-spacing: 2px; text-indent: 2px; padding: 11px 14px 12px; min-width: 0; } html:is([lang=ja],[lang=pt-BR],[lang=ru]) #title .dexT { bottom: calc(12vh + 66px); } html:is([lang=ja],[lang=pt-BR],[lang=ru]) #title .best { bottom: calc(12vh + 112px); } }
+  /* ja·pt·ru: the day pill keeps its full width in a crowded top bar; on narrow portrait the food gauge bar is dropped (the number stays) */
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) #topbar #dayH { flex: none; }
+  @media (max-width: 520px) { html:is([lang=ja],[lang=pt-BR],[lang=ru]) #topbar .stat .bar { display: none; } html:is([lang=ja],[lang=pt-BR],[lang=ru]) #topbar .stat { padding: 3px 6px; } }
+  /* ja·pt·ru phone landscape: title a bit smaller so it keeps a margin at the screen edges */
+  @media (max-height: 520px) { html:is([lang=ja],[lang=pt-BR],[lang=ru]) #title h1 { font-size: min(8.6vw, 104px); } }
   #title .dexT { position: absolute; right: calc(18px + env(safe-area-inset-right)); bottom: calc(12vh + 4px); padding: 9px 16px; border-radius: 999px; background: rgba(10,30,44,.62); border: 1px solid rgba(255,255,255,.18); font-size: 15px; letter-spacing: 1px; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
   /* 도감 */

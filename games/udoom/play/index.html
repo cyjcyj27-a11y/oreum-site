@@ -326,6 +326,13 @@ body:not(.playing) #lvPill{display:none}
 #progGrid .c.cur{filter:brightness(1.3) drop-shadow(0 0 6px rgba(255,255,255,.55));opacity:1;transform:scale(1.25);text-shadow:0 1px 0 rgba(255,255,255,.2)}
 @media (max-width:820px){ #lvPill{left:calc(98px + env(safe-area-inset-left));top:48px;height:30px;padding:0 12px} #lvPill .v{font-size:20px} #lvPill .k{font-size:15px} }
 @media (max-height:480px){ #progGrid{gap:3px 5px;margin-top:4px} #progGrid .c{height:30px;font-size:17px} #progGrid .ep{font-size:15px} }
+/* 포르투갈어·러시아어: 폰 가로에서 HOW TO PLAY 판이 화면 아래로 넘치지 않게 글·그림을 조금 줄이고, 왼쪽 위 홈 알약 글씨가 붉은 물감 안에 들어오게 */
+@media (max-height:480px){
+  html[lang=ru] #how p,html[lang=pt-BR] #how p{font-size:3.2vh;line-height:1.34;min-height:0}
+  html[lang=ru] #how canvas,html[lang=pt-BR] #how canvas{aspect-ratio:2.2/1}
+  html[lang=ru] .oreum{padding:0 15px}
+}
+@media (max-width:820px){ html[lang=ru] .oreum{padding:0 15px;font-size:12px} }
 </style>
 </head>
 <body>

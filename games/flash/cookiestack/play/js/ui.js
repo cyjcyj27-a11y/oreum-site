@@ -72,11 +72,24 @@
     show($('hud'), false); show($('big'), false); show($('banner'), false);
     GAME.toTitle(); U.titleBtns(); show($('title'), true);
   }
+  // ja/pt/ru: shrink the stage name until the top bar fits the screen width
+  function fitHud() {
+    if (!window.LG3) return;
+    const h = $('hud'), n = $('sName'), parts = h.querySelectorAll('.stat,.togs'), over = () => h.scrollWidth > h.clientWidth + 1;
+    n.style.fontSize = ''; n.style.display = ''; parts.forEach((p) => { p.style.zoom = ''; });
+    let fs = 15;
+    while (over() && fs > 10) { fs -= 1; n.style.fontSize = fs + 'px'; }
+    const zoomTo = (min) => { let z = 1; parts.forEach((p) => { p.style.zoom = ''; }); while (over() && z > min) { z -= 0.04; parts.forEach((p) => { p.style.zoom = z; }); } };
+    zoomTo(0.8);
+    if (over()) { n.style.display = 'none'; zoomTo(0.72); }
+  }
+  addEventListener('resize', () => requestAnimationFrame(fitHud));
   U.stageStart = function (si) {
     const st = D.STAGES[si];
     $('sMode').textContent = D.M().name;
     $('sNum').textContent = (si + 1) + '/' + D.STAGES.length;
     $('sName').textContent = L(st.ko, st.en);
+    requestAnimationFrame(fitHud);
     U.floor(0, st.n);
     banner('STAGE ' + (si + 1), L(st.ko, st.en), 1300, 'st');
   };

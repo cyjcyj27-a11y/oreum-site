@@ -178,6 +178,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3b3128;font-family:'E
   #topbar .stat{order:2}#topbar .spacer{order:1;flex:0 0 100%;height:0}#tPause{margin-left:auto}#topbar .tog{order:0}
   #logo{font-size:24vw}
 }
+/* ja·pt·ru narrow portrait: sheet header buttons go on their own row when they do not fit next to the title */
+@media (max-width:560px){ html:is([lang=ja],[lang=pt-BR],[lang=ru]) .hd{flex-wrap:wrap;row-gap:8px} html:is([lang=ja],[lang=pt-BR],[lang=ru]) .hd .hb{flex-wrap:wrap;margin-left:auto} }
 </style>
 </head>
 <body>
@@ -217,6 +219,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3b3128;font-family:'E
 <script src="js/scene.js?v=2"></script>
 <script src="js/phys.js?v=2"></script>
 <script src="js/game.js?v=3"></script>
+<script>
+// ja/pt/ru: shrink the title logo until it fits the screen width
+(function () {
+  if (!/^(ja|pt-BR|ru)$/.test(document.documentElement.lang)) return;
+  var l = document.getElementById('logo');
+  function fit() {
+    l.style.fontSize = ''; l.style.webkitTextStroke = '';
+    var r = document.createRange(), fs = parseFloat(getComputedStyle(l).fontSize), fs0 = fs, sw = parseFloat(getComputedStyle(l).webkitTextStrokeWidth) || 0;
+    r.selectNodeContents(l);
+    while (fs > 24 && r.getBoundingClientRect().width + sw > innerWidth * 0.92) { fs -= 2; l.style.fontSize = fs + 'px'; }
+    if (fs < fs0 && sw) l.style.webkitTextStroke = Math.max(6, sw * fs / fs0) + 'px #3a1a0e';
+  }
+  fit(); addEventListener('resize', fit); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);
+  new MutationObserver(fit).observe(l, { childList: true, characterData: true, subtree: true });
+  new MutationObserver(fit).observe(document.getElementById('title'), { attributes: true, attributeFilter: ['class', 'style'] });
+})();
+</script>
 <script src="/assets/visit.js?v=21" defer></script>
 <script src="/assets/game-events.js?v=4" defer></script>
 </body>

@@ -94,7 +94,7 @@
       : 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
     const xs = document.createElement('style');
     xs.textContent = ['Tmon', 'Dan'].map((n) => "@font-face{font-family:'" + n + "';src:" + xf + ';unicode-range:' + xr + '}').join('') +
-      (XL === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' : '');
+      (XL === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' : '#rotate h2{font-size:min(9vw,52px);text-align:center;max-width:92vw;line-height:1.1}#title h1.en{font-size:min(6.6vw,12vh)}');
     document.head.appendChild(xs);
     $('h1').textContent = UI[0];
     if (XL !== 'ja') $('h1').classList.add('en');
@@ -639,7 +639,20 @@
       d.appendChild(nm);
       listEl.appendChild(d);
     });
+    fitNm(listEl);
   }
+  // 일·포·러: 사진 아래 이름이 칸보다 길면 글자를 줄여 맞춘다
+  function fitNm(root) {
+    if (!XL) return;
+    setTimeout(() => root.querySelectorAll('.nm').forEach((n) => {
+      n.style.fontSize = '';
+      if (!n.clientWidth) return;
+      let f = parseFloat(getComputedStyle(n).fontSize);
+      const m = f * 0.6;
+      while (n.scrollWidth > n.clientWidth + 1 && f > m) { f -= 0.5; n.style.fontSize = f + 'px'; }
+    }), 30);
+  }
+  window.addEventListener('resize', () => { fitNm(listEl); fitNm($('dexGrid')); });
 
   // ── 끝: 별 + 카드 셋 중 하나
   function fxLabel(f, gold) {
@@ -872,6 +885,7 @@
     });
     $('dexCount').textContent = dexCount() + ' / ' + DEX.length;
     $('dex').classList.add('on');
+    fitNm(G);
     if (st.mode === 'play' && !st.over) setPause(true);
   }
   $('closeDex').onclick = () => { AU.play('click'); $('dex').classList.remove('on'); };

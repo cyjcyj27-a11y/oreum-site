@@ -230,7 +230,7 @@
       } else {
         var lf = "local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
         var lu = 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
-        xs.textContent = ['Climate', 'Gmarket'].map(function (f) { return "@font-face{font-family:'" + f + "';src:" + lf + ";unicode-range:" + lu + "}"; }).join('') + '#title h1{white-space:normal!important;font-size:min(8.5vw,96px)!important;max-width:94vw}html[lang=ru] #bJump{font-size:11px}@media (max-height:480px){#title h1{font-size:8.5vh!important}#title{padding-bottom:10vh!important}}';
+        xs.textContent = ['Climate', 'Gmarket'].map(function (f) { return "@font-face{font-family:'" + f + "';src:" + lf + ";unicode-range:" + lu + "}"; }).join('') + '#title h1{white-space:normal!important;font-size:min(8.5vw,96px)!important;max-width:94vw}html[lang=ru] #bJump,html[lang=pt-BR] #bJump{font-size:11px}html[lang=ru] #bAct{font-size:14px}@media (max-height:480px){#title h1{font-size:8.5vh!important}#title{padding-bottom:10vh!important}}';
       }
       document.head.appendChild(xs);
     }

@@ -281,6 +281,10 @@
     const sj = document.createElement('style');
     sj.textContent = `@font-face{font-family:'Jal';src:${jf};unicode-range:${jr}}@font-face{font-family:'Ui';src:${jf};unicode-range:${jr}}` + (LX === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' : '');
     document.head.appendChild(sj);
+    // 가로 돌리기 안내는 게임 스크립트를 받기 전에도 보이므로 여기서 바로 바꾼다
+    const rT = document.getElementById('rotT'), rB = document.getElementById('rotB');
+    if (rT) rT.textContent = window.L('폰을 가로로 돌려 주세요', 'Please rotate your phone');
+    if (rB) rB.textContent = window.L('가로로 보기', 'LANDSCAPE');
     return;
   }
   window.L = (ko, en) => {

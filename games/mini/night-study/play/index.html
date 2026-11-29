@@ -169,6 +169,17 @@
     body.touch .opt{padding:3px 9px;font-size:11px}
     body.touch .btn{margin-top:6px;padding:6px 22px;font-size:15px}
   }
+  /* ja·pt·ru: longer texts — a screen taller than the window scrolls from its top instead of cutting the title off; narrow portrait text tightened */
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .screen{justify-content:flex-start}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .screen>:first-child{margin-top:auto}
+  html:is([lang=ja],[lang=pt-BR],[lang=ru]) .screen>:last-child{margin-bottom:auto}
+  @media (max-width:520px){ html:is([lang=ja],[lang=pt-BR],[lang=ru]) .screen :is(h1,h2) em{font-size:min(4vw,26px);letter-spacing:2px;white-space:nowrap} }
+  @media (max-width:520px) and (min-height:561px){
+    html:is([lang=ja],[lang=pt-BR],[lang=ru]) body.touch .screen p{font-size:14px;line-height:1.5;margin-top:10px}
+    html:is([lang=ja],[lang=pt-BR],[lang=ru]) body.touch .keys{font-size:13px;gap:3px 10px;margin-top:12px}
+    html:is([lang=ja],[lang=pt-BR],[lang=ru]) body.touch .opts{margin-top:12px}
+    html:is([lang=ja],[lang=pt-BR],[lang=ru]) body.touch .btn{margin-top:16px}
+  }
 </style>
 </head>
 <body>

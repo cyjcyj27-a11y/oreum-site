@@ -23,7 +23,7 @@
     var xst = document.createElement('style');
     xst.textContent = ['Tokki', 'Ria'].map(function (f) { return "@font-face{font-family:'" + f + "';src:" + xf + ";unicode-range:" + xr + "}"; }).join('') +
       (LX === 'ja' ? 'html[lang=ja] *{word-break:normal!important}' :
-        'html[lang=pt-BR] #title h1{font-size:min(calc(var(--col) * .165),11vh)}html[lang=ru] #title h1{font-size:min(calc(var(--col) * .13),9vh)}' +
+        'html[lang=pt-BR] #title h1{font-size:min(calc(var(--col) * .13),9vh)}html[lang=ru] #title h1{font-size:min(calc(var(--col) * .13),9vh)}' +
         'html[lang=ru] .obtns .btn:not(.main){font-size:17px}@media (max-height:460px){html[lang=ru] .obtns .btn:not(.main){font-size:13px}}');
     document.head.appendChild(xst);
   }

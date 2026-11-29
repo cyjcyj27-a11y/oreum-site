@@ -73,6 +73,8 @@
       // 포르투갈어판 조작 안내표: 긴 이름표가 뒤의 설명과 붙지 않게 칸을 넓힌다
       if (lang === 'pt') css += 'html[lang=pt-BR] #help b{min-width:112px;margin-right:.4em}';
       if (lang === 'ja') css += '@media (min-height:521px){html[lang=ja] #startTitle h1{font-size:clamp(21px,4.6vw,30px);word-break:keep-all!important}html[lang=ja] .job .cap b{word-break:keep-all!important}}';
+      // pt/ru PC start screen: title on one line in a wider plate, key table folded on screens up to 820px tall so the start button stays on screen
+      if (lang === 'pt' || lang === 'ru') { var hl = 'html[lang=' + (lang === 'pt' ? 'pt-BR' : 'ru') + '] '; css += '@media (min-height:521px){' + hl + '#startTitle{width:min(640px,94vw)}' + hl + '#startTitle h1{font-size:clamp(18px,3.6vw,28px);white-space:nowrap}}@media (max-height:820px){' + hl + '#startKeys{display:none}}'; }
       var st = document.createElement('style');
       st.textContent = css;
       document.head.appendChild(st);
