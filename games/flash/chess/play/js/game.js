@@ -175,20 +175,67 @@
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(boardCache, 0, 0);
   }
-  // 말 하나: 상아(백) 또는 흑단(흑) 광택 글자. lift 는 들어 올린 정도
+  // 글자 잉크의 위아래 가운데가 칸 가운데에 오도록 내릴 비율(글꼴 기준선 탓에 그냥 두면 위로 뜬다)
+  var inkCache = {};
+  function inkMid(c, ch) {
+    var f = c.font, k = ch + f.replace(/^[\d.]+px/, '');
+    if (inkCache[k] == null) { var m = c.measureText(ch), fs = parseFloat(f) || 1; inkCache[k] = m.actualBoundingBoxAscent != null ? (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 / fs : 0.2; }
+    return inkCache[k];
+  }
+  // 말 하나: 두께·빗면·광택을 입힌 상아(백)/흑단(흑) 말. 모양별로 한 번 구워 두고 그려 쓴다. lift 는 들어 올린 정도
+  var spriteCache = {};
+  function pieceSprite(t, side, px) {
+    var key = t + '_' + side + '_' + px;
+    if (spriteCache[key]) return spriteCache[key];
+    var fs = px, ch = GLYPH[t], W2 = Math.ceil(fs * 1.3), H2 = Math.ceil(fs * 1.35);
+    var cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
+    var c = cv.getContext('2d'), font = fs + 'px ChessG, "Segoe UI Symbol", serif';
+    c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle';
+    var cx = W2 / 2, cy = H2 / 2 + inkMid(c, ch) * fs - fs * 0.04, dep = Math.max(2, fs * 0.07), i;
+    var wht = side === WHITE;
+    // 1) 두께: 아래로 겹겹이 깎은 옆면
+    for (i = dep; i >= 1; i -= 0.5) {
+      var k = i / dep;
+      c.fillStyle = wht ? 'rgb(' + Math.round(150 - 60 * k) + ',' + Math.round(126 - 52 * k) + ',' + Math.round(88 - 40 * k) + ')' : 'rgb(' + Math.round(26 - 18 * k) + ',' + Math.round(23 - 16 * k) + ',' + Math.round(20 - 14 * k) + ')';
+      c.fillText(ch, cx, cy + i);
+    }
+    // 2) 윗면: 따로 그려 빗면·광택을 입힘
+    var fc = document.createElement('canvas'); fc.width = W2; fc.height = H2;
+    var f = fc.getContext('2d'); f.font = font; f.textAlign = 'center'; f.textBaseline = 'middle';
+    f.fillStyle = wht ? '#a8946a' : '#050404'; f.fillText(ch, cx, cy);               // 오른쪽 아래 빗면(그늘)
+    f.globalCompositeOperation = 'source-atop';
+    var ox = -fs * 0.018, oy = -fs * 0.022;
+    f.fillStyle = wht ? '#fff6dc' : '#6b645b'; f.fillText(ch, cx + ox * 1.6, cy + oy * 1.6); // 왼쪽 위 빗면(빛)
+    var g = f.createLinearGradient(cx - fs * 0.5, cy - fs * 0.55, cx + fs * 0.35, cy + fs * 0.5);
+    if (wht) { g.addColorStop(0, '#fbf3df'); g.addColorStop(0.45, '#eadcbc'); g.addColorStop(1, '#c4ad7f'); }
+    else { g.addColorStop(0, '#4a443e'); g.addColorStop(0.45, '#221e1a'); g.addColorStop(1, '#0e0c0a'); }
+    f.fillStyle = g; f.fillText(ch, cx - ox * 0.3, cy - oy * 0.3);                   // 가운데 면
+    // 광택: 왼쪽 위에서 비치는 빛 + 위쪽 띠
+    var hg = f.createRadialGradient(cx - fs * 0.16, cy - fs * 0.26, 0, cx - fs * 0.16, cy - fs * 0.26, fs * 0.55);
+    hg.addColorStop(0, wht ? 'rgba(255,255,255,.75)' : 'rgba(255,245,225,.38)'); hg.addColorStop(0.35, wht ? 'rgba(255,255,255,.18)' : 'rgba(255,245,225,.08)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    f.fillStyle = hg; f.fillRect(0, 0, W2, H2);
+    var bg = f.createLinearGradient(0, cy + fs * 0.05, 0, cy + fs * 0.5);
+    bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(1, wht ? 'rgba(80,55,20,.28)' : 'rgba(0,0,0,.45)');
+    f.fillStyle = bg; f.fillRect(0, 0, W2, H2);
+    // 흑단 말엔 테두리를 따라 도는 은은한 반사광
+    if (!wht) { f.globalCompositeOperation = 'source-atop'; f.lineWidth = Math.max(1, fs * 0.03); f.strokeStyle = 'rgba(210,190,150,.35)'; f.strokeText(ch, cx + ox, cy + oy); }
+    f.globalCompositeOperation = 'source-over';
+    c.drawImage(fc, 0, 0);
+    // 3) 가는 테두리
+    c.lineWidth = Math.max(0.8, fs * 0.016); c.strokeStyle = wht ? 'rgba(70,50,22,.85)' : 'rgba(190,170,130,.55)'; c.strokeText(ch, cx, cy);
+    return (spriteCache[key] = { cv: cv, fs: fs });
+  }
   function drawPiece(c, x, y, p, size, lift, alpha) {
-    var t = p & 7, side = p >> 3, fs = size * (1 + 0.08 * (lift || 0)), g;
+    var t = p & 7, side = p >> 3, L = lift || 0, fs = size * (1 + 0.08 * L);
+    var tr = c.getTransform ? c.getTransform() : { a: 1 }, sc = Math.abs(tr.a) || 1;
+    var px = Math.max(24, Math.ceil(fs * sc / 8) * 8), sp = pieceSprite(t, side, px), k = fs / px;
+    var w = sp.cv.width * k, h = sp.cv.height * k, dy = -L * fs * 0.06;
     c.save(); if (alpha != null) c.globalAlpha = alpha;
-    c.font = fs + 'px ChessG, "Segoe UI Symbol", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    var ty = y + fs * 0.04;
-    c.shadowColor = 'rgba(0,0,0,' + (0.45 + 0.3 * (lift || 0)) + ')'; c.shadowBlur = 4 + 10 * (lift || 0); c.shadowOffsetY = 3 + 8 * (lift || 0);
-    c.fillStyle = side === WHITE ? '#2a2118' : '#0a0908'; c.fillText(GLYPH[t], x, ty);
-    c.shadowColor = 'transparent';
-    g = c.createLinearGradient(x - fs / 2, ty - fs / 2, x + fs / 3, ty + fs / 2);
-    if (side === WHITE) { g.addColorStop(0, '#fffaf0'); g.addColorStop(0.5, '#efe4cb'); g.addColorStop(1, '#c9b995'); }
-    else { g.addColorStop(0, '#5a544d'); g.addColorStop(0.45, '#25211d'); g.addColorStop(1, '#0d0b0a'); }
-    c.fillStyle = g; c.fillText(GLYPH[t], x, ty);
-    c.lineWidth = Math.max(1, fs * 0.022); c.strokeStyle = side === WHITE ? 'rgba(60,45,25,.9)' : 'rgba(200,185,150,.75)'; c.strokeText(GLYPH[t], x, ty);
+    // 바닥 그림자: 말 아래 납작한 타원(들면 퍼지고 옅어짐)
+    c.fillStyle = 'rgba(0,0,0,' + (0.32 - 0.14 * L) + ')';
+    c.beginPath(); c.ellipse(x + fs * 0.03 + L * fs * 0.05, y + fs * 0.36 + L * fs * 0.06, fs * (0.3 + 0.06 * L), fs * (0.08 + 0.03 * L), 0, 0, Math.PI * 2); c.fill();
+    c.shadowColor = 'rgba(0,0,0,' + (0.35 + 0.3 * L) + ')'; c.shadowBlur = (3 + 10 * L) * sc; c.shadowOffsetY = (2 + 8 * L) * sc;
+    c.drawImage(sp.cv, x - w / 2, y - h / 2 + dy, w, h);
     c.restore();
   }
   function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -382,7 +429,7 @@
   function pieceIcon(p) {
     if (iconCache[p]) return iconCache[p];
     var c = document.createElement('canvas'); c.width = c.height = 120; var x = c.getContext('2d');
-    drawPiece(x, 60, 58, p, 92, 0); return (iconCache[p] = c.toDataURL());
+    drawPiece(x, 60, 60, p, 92, 0); return (iconCache[p] = c.toDataURL());
   }
   function askPromo(from, to) {
     var box = $('proOpts'); box.innerHTML = ''; var side = G.g.st.turn;
@@ -448,7 +495,7 @@
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) dirty = true; });
-  if (document.fonts && document.fonts.load) { document.fonts.load('40px ChessG').then(function () { iconCache = {}; dirty = true; }); }
+  if (document.fonts && document.fonts.load) { document.fonts.load('40px ChessG').then(function () { iconCache = {}; inkCache = {}; spriteCache = {}; dirty = true; }); }
 
   function loop() { if (dirty) draw(); requestAnimationFrame(loop); }
   window.__ch = { tick: function (n) { for (var i = 0; i < (n || 1); i++) draw(); }, G: G, E: E, view: view, begin: begin, doMove: doMove, tap: tap, finish: finish, showOver: showOver, flash: flash, askPromo: askPromo };
