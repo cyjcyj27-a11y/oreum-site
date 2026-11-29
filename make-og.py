@@ -13,11 +13,12 @@ games/index.html 의 카드 순서에서 최신 게임을 골라 3×2 모음 그
 
 사장님 2026-09-22: "카드 이미지는 일일이 최신 게임으로 고쳐야 뜨냐" → 이 스크립트가 대신 한다. 새 게임 출시 체크리스트에 들어 있다.
 """
-import io, os, re
+import io, os, re, sys
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "assets", "og-image.jpg")
+PLAIN = r"D:\GAMEMAKER\ogplain\plain"   # 게임별 제목 없는 장면 <slug>.jpg (1280x800), 만드는 도구 D:\GAMEMAKER\ogplain\plain.py
 W, H = 1200, 600   # 사장님 2026-10-21 카톡이 1200×630 을 빌런라이크 한 칸만 잘라 보여 줌 → 카톡이 자르지 않는 2:1 로
 
 
@@ -43,10 +44,14 @@ def main():
     g = cards_after(hub, "<!-- CARDS:start -->", 7)
     f = cards_after(hub, "<!-- FLASH:start -->", 7)
     center, side = g[:3] + f[:3], g[3:7] + f[3:7]
+    # 모든 언어 대문이 이 그림 하나를 쓰므로 카드에 제목 글자가 없는 장면을 쓴다(2026-11-29)
+    miss = [n for n in center + side if not os.path.exists(os.path.join(PLAIN, n.replace("-shot.webp", ".jpg")))]
+    if miss:
+        sys.exit("제목 없는 장면이 없습니다: " + ", ".join(miss) + " -> " + PLAIN + " 에 <slug>.jpg 를 넣고 다시 돌리세요")
     bg = Image.new("RGB", (W, H), (248, 245, 236))
 
     def put(n, x, y, cw, ch):
-        im = Image.open(os.path.join(ROOT, "assets", n)).convert("RGB")
+        im = Image.open(os.path.join(PLAIN, n.replace("-shot.webp", ".jpg"))).convert("RGB")
         w, h = im.size
         tw = int(h * cw / ch)
         if tw < w:
