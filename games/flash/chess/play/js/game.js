@@ -241,7 +241,7 @@
   function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   // 잡은 말 받침: 흑단 받침에 황동 테. 옆에 점수 차(+3)
   function drawTray(tr, list, who) {
-    if (!tr) return;
+    if (!tr || VIEW === 'card') return;
     var live = G.mode !== 'title'; if (!live) return;
     ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     var sz = Math.min(34, Math.max(18, 44 * view.s)), cw = sz * 0.78, pad = 8, i, n = list.length, cols, x, y, dx, dy, dw, dh;
@@ -503,7 +503,7 @@
   if (/[?&]shot=1/.test(location.search)) document.body.classList.add('shot');
   buildRanks(); G.level = loadPick(); titleBoard(); showRec(); syncTog(); updHud(); resize();
   requestAnimationFrame(loop);
-  // 화면 검사용: ?view=sel|check|over|win|draw|promo|resign
+  // 화면 검사용: ?view=sel|card|check|over|win|draw|promo|resign
   var VIEW = (location.search.match(/[?&]view=(\w+)/) || [])[1];
   if (VIEW) setTimeout(function () {
     begin(/[?&]lv=(\d+)/.test(location.search) ? +RegExp.$1 : 0, /[?&]p2=1/.test(location.search));
@@ -511,6 +511,7 @@
     var g = G.g; g.reset('r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4'); G.caps[1] = [17, 18]; G.caps[2] = [9];
     if (VIEW === 'check') { g.reset('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3'); G.check = true; flash(TXT.check, 'red'); }
     if (VIEW === 'sel') G.sel = 6 * 16 + 4;
+    if (VIEW === 'card') { G.caps[1] = []; G.caps[2] = []; }
     refreshLegal(); updHud(); dirty = true;
     if (VIEW === 'over') { finish({ winner: 2, why: 'mate' }); showOver(); }
     if (VIEW === 'win') { finish({ winner: 1, why: 'mate' }); showOver(); }
