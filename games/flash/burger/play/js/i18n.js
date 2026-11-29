@@ -211,8 +211,18 @@
       : 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
     var css3 = ['YeonSung', 'Gaegu', 'Ria'].map(function (fm) { return "@font-face{font-family:'" + fm + "';src:" + jf + ';unicode-range:' + ur3 + '}'; }).join('');
     if (ja) css3 += 'html[lang=ja] *{word-break:normal!important}#title h1.ja{font-size:min(14vw,30vh)}';
+    else css3 += '#title h1.en{white-space:nowrap;text-align:center}';
     var st3 = document.createElement('style'); st3.textContent = css3; document.head.appendChild(st3);
     var h3 = document.querySelector('#title h1'); if (h3) { h3.textContent = L3.title; h3.setAttribute('data-txt', L3.title); h3.classList.add(ja ? 'ja' : 'en'); }
+    // 제목이 한 줄로 화면 폭의 92% 안에 들어오도록 글자 크기를 줄인다
+    var fit3 = function () {
+      var h = document.querySelector('#title h1'); if (!h) return;
+      h.style.fontSize = ''; var fs = parseFloat(getComputedStyle(h).fontSize), lim = innerWidth * 0.92, n = 0;
+      while (h.getBoundingClientRect().width > lim && n++ < 40) { fs *= 0.95; h.style.fontSize = fs + 'px'; }
+    };
+    window.addEventListener('resize', fit3);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit3); else fit3();
+    if (document.fonts) document.fonts.ready.then(fit3);
     var tips3 = ja ? { tPause: '一時停止', tMus: '音楽', tSnd: '効果音' } : pt ? { tPause: 'Pausar', tMus: 'Música', tSnd: 'Efeitos' } : { tPause: 'Пауза', tMus: 'Музыка', tSnd: 'Звуки' };
     for (var id3 in tips3) { var b3 = document.getElementById(id3); if (b3) b3.title = tips3[id3]; }
   }

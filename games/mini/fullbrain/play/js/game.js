@@ -51,7 +51,7 @@
     } else {
       const lf = "local('Segoe UI Bold'),local('SegoeUI-Bold'),local('Roboto Bold'),local('Roboto-Bold'),local('Arial Bold'),local('Arial-BoldMT'),local('Segoe UI'),local('Roboto'),local('Arial'),local('Helvetica Neue'),local('Helvetica')";
       const lr = 'U+00A0-024F,U+0400-04FF,U+1E00-1EFF,U+2010-2027';
-      st.textContent = `@font-face{font-family:'NG';src:${lf};unicode-range:${lr}}@font-face{font-family:'Ria';src:${lf};unicode-range:${lr}}#title h1{font-size:clamp(44px,min(9vw,16vh),120px)}#ending h1{font-size:clamp(40px,min(7.5vw,11vh),100px)}`;
+      st.textContent = `@font-face{font-family:'NG';src:${lf};unicode-range:${lr}}@font-face{font-family:'Ria';src:${lf};unicode-range:${lr}}#title h1{font-size:clamp(44px,min(9vw,16vh),120px)}#ending h1{font-size:clamp(40px,min(7.5vw,11vh),100px)}@media (orientation:portrait){#title h1{font-size:clamp(40px,13vw,84px)}#title h1 .t2{display:block}}`;
     }
     document.head.appendChild(st);
     const t = document.getElementById('ttl'); if (t) t.innerHTML = '<span class="t1">' + LX.t1 + '</span><span class="t2">' + LX.t2 + '</span>';
@@ -208,6 +208,8 @@
     const r = qEl.getBoundingClientRect();
     e.style.left = (x != null ? x : r.left + r.width / 2) + 'px'; e.style.top = (y != null ? y : r.top - 10) + 'px';
     $('pops').appendChild(e); setTimeout(() => e.remove(), 1100);
+    const ew = e.offsetWidth, room = innerWidth / 1.12 - 12;   // shrink the font when the word is wider than the screen
+    if (ew > room) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * room / ew).toFixed(1) + 'px';
   }
 
   // ---------------------------------------------------------------- 흐름

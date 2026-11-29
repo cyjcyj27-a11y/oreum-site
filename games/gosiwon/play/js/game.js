@@ -3,7 +3,7 @@
 'use strict';
 var T = THREE, W = GS.world, CH = GS.chores, PI = Math.PI, $ = function (id) { return document.getElementById(id); };
 var KEY = 'gosiwon.save', HS = 60, DAYS = 30, PASSLINE = 80, STUDY = 1200, WAGE = 15000, EYE = 1.55, DAYMIN = 960;
-var EN = /[?&]lang=en/.test(location.search), ZH = GS.ZH, XL = GS.XL, LW = GS.LW, WD = EN || LW, LG = GS.LG, KO = {}, L = function (ko, en) { if (EN) KO[en] = ko; if (LW) KO[GS.Z(ko)] = ko; return EN ? en : XL ? GS.Z(ko) : ko; };   // KO: 영어 → 한글(영문판 칸 크기를 한글판과 같게 재려고, 10/4 사장님 영문판 검수)
+var EN = /[?&]lang=en/.test(location.search), ZH = GS.ZH, XL = GS.XL, LW = GS.LW, WD = EN || LW || GS.LG === 'ja', LG = GS.LG, KO = {}, L = function (ko, en) { if (EN) KO[en] = ko; if (LW) KO[GS.Z(ko)] = ko; return EN ? en : XL ? GS.Z(ko) : ko; };   // KO: 영어 → 한글(영문판 칸 크기를 한글판과 같게 재려고, 10/4 사장님 영문판 검수)
 if (EN) { document.body.classList.add('en'); document.documentElement.lang = 'en'; document.title = 'Gosiwon Manager'; }
 if (LW) document.body.classList.add('en');   // pt/ru: English layout
 var G = GS.G = { mode: 'title', day: 1, t: 0, pass: 50, coin: 0, items: {}, gloves: false, carry: null, tasks: [], neglect: {}, stock: 8, study: null, last: null, riceAt: 0, P: { x: 3.9, y: 0, z: -1.35, yaw: -2.29, pitch: 0 } };

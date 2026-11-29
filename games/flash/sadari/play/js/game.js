@@ -16,13 +16,13 @@
     '섞기': '打乱', '전체 결과': '全部揭晓', '설정': '设置', '복사': '复制', '링크': '链接', '한 번 더': '再来一次', '사다리타기': '爬梯子', '이름': '名字', '이름과 당첨 항목을 적어주세요.': '填好名字和奖项吧。',
     '복사했습니다': '已复制', '링크를 복사했습니다': '链接已复制' };
   var JD = { '시작': 'スタート', '인원': '人数', '결과': '結果', '당첨·꽝': '当たり・ハズレ', '당첨': '当たり', '꽝': 'ハズレ', '순위': '順位', '지우기': '消す',
-    '섞기': 'シャッフル', '전체 결과': '全員の結果', '설정': '設定', '복사': 'コピー', '링크': 'リンク', '한 번 더': 'もう一回', '사다리타기': 'あみだくじ', '이름': '名前', '이름과 당첨 항목을 적어주세요.': '名前と当たりを書いてね。',
+    '섞기': 'まぜる', '전체 결과': '全員の結果', '설정': '設定', '복사': 'コピー', '링크': 'リンク', '한 번 더': 'もう一回', '사다리타기': 'あみだくじ', '이름': '名前', '이름과 당첨 항목을 적어주세요.': '名前と当たりを書いてね。',
     '복사했습니다': 'コピーしました', '링크를 복사했습니다': 'リンクをコピーしました' };
   var PD = { '시작': 'COMEÇAR', '인원': 'Jogadores', '결과': 'Resultados', '당첨·꽝': 'Prêmio / Nada', '당첨': 'Prêmio', '꽝': 'Nada', '순위': 'Posições', '지우기': 'Limpar',
-    '섞기': 'Embaralhar', '전체 결과': 'Ver todos', '설정': 'Ajustes', '복사': 'Copiar', '링크': 'Link', '한 번 더': 'De novo', '사다리타기': 'ESCADINHA', '이름': 'Nome', '이름과 당첨 항목을 적어주세요.': 'Escreva os nomes e os prêmios.',
+    '섞기': 'Misturar', '전체 결과': 'Ver todos', '설정': 'Ajustes', '복사': 'Copiar', '링크': 'Link', '한 번 더': 'De novo', '사다리타기': 'ESCADINHA', '이름': 'Nome', '이름과 당첨 항목을 적어주세요.': 'Escreva os nomes e os prêmios.',
     '복사했습니다': 'Copiado', '링크를 복사했습니다': 'Link copiado' };
-  var RD = { '시작': 'СТАРТ', '인원': 'Игроки', '결과': 'Итоги', '당첨·꽝': 'Приз / Мимо', '당첨': 'Приз', '꽝': 'Мимо', '순위': 'Места', '지우기': 'Очистить',
-    '섞기': 'Смешать', '전체 결과': 'Все итоги', '설정': 'Настройки', '복사': 'Копировать', '링크': 'Ссылка', '한 번 더': 'Ещё раз', '사다리타기': 'ЛЕСЕНКА', '이름': 'Имя', '이름과 당첨 항목을 적어주세요.': 'Впиши имена и призы.',
+  var RD = { '시작': 'СТАРТ', '인원': 'Игроки', '결과': 'Итоги', '당첨·꽝': 'Приз / Мимо', '당첨': 'Приз', '꽝': 'Мимо', '순위': 'Места', '지우기': 'Сброс',
+    '섞기': 'Смешать', '전체 결과': 'Все итоги', '설정': 'Опции', '복사': 'Копировать', '링크': 'Ссылка', '한 번 더': 'Ещё раз', '사다리타기': 'ЛЕСЕНКА', '이름': 'Имя', '이름과 당첨 항목을 적어주세요.': 'Впиши имена и призы.',
     '복사했습니다': 'Скопировано', '링크를 복사했습니다': 'Ссылка скопирована' };
   var XD = JA ? JD : PT ? PD : RU ? RD : null;
   function T(s) { return (EN && D[s]) || (ZH && Z[s]) || (XD && (XD[s] || D[s])) || s; }
@@ -331,6 +331,23 @@
     $('tGo').classList.toggle('hide', view !== 'setup');
     $('tAll').classList.toggle('hide', !p || done); $('tRes').classList.toggle('hide', !p || !done);
     $('tSet').disabled = $('tShuf').disabled = $('tAll').disabled = allRun;
+    fitTray();
+  }
+  function fitTray() {   // bottom button row: when the buttons are wider than the screen, scale their font and side padding down
+    var t = $('tray'), bs = [].filter.call(t.children, function (b) { return !b.classList.contains('hide'); });
+    bs.forEach(function (b) { b.style.fontSize = b.style.paddingLeft = b.style.paddingRight = ''; });
+    t.style.columnGap = '';
+    if (!t.offsetWidth) return;
+    var cs = getComputedStyle(t);
+    var room = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+    var b0 = bs.map(function (b) { var c = getComputedStyle(b); return [parseFloat(c.fontSize), parseFloat(c.paddingLeft), parseFloat(c.paddingRight), parseFloat(getComputedStyle(b, '::after').width) + 6]; });
+    if (cs.flexDirection === 'column') {   // side column (phone landscape): fit each button to the column width
+      var tl = t.getBoundingClientRect().left, out = function (b) { var r = b.getBoundingClientRect(); return r.right > innerWidth - 4 || r.left - 9 < tl; };
+      bs.forEach(function (b, i) { for (var k = 0.95; out(b) && k > 0.55; k -= 0.05) { b.style.fontSize = (b0[i][0] * k) + 'px'; b.style.paddingLeft = (b0[i][1] * k) + 'px'; b.style.paddingRight = Math.max(b0[i][2] * k, b0[i][3]) + 'px'; } });
+      return;
+    }
+    function need() { return bs.reduce(function (s, b) { return s + b.offsetWidth + 9; }, 0) + parseFloat(getComputedStyle(t).columnGap || 0) * (bs.length - 1); }
+    for (var k = 0.95; need() > room && k > 0.55; k -= 0.05) t.style.columnGap = Math.max(gap * k, 8) + 'px', bs.forEach(function (b, i) { b.style.fontSize = (b0[i][0] * k) + 'px'; b.style.paddingLeft = (b0[i][1] * k) + 'px'; b.style.paddingRight = Math.max(b0[i][2] * k, b0[i][3]) + 'px'; });
   }
   function toast(s) { var t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 1400); }
 
@@ -613,7 +630,8 @@
     document.documentElement.lang = JA ? 'ja' : PT ? 'pt-BR' : 'ru'; document.title = T('사다리타기');
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = T(el.getAttribute('data-t')); });
   }
-  window.addEventListener('resize', function () { if (view === 'play') sizeBoard(); if (view === 'title') sizeDoodle(); });
+  window.addEventListener('resize', function () { if (view === 'play') sizeBoard(); if (view === 'title') sizeDoodle(); fitTray(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTray);
   load();
   var shared = UP.get('s'), fromLink = false;
   if (shared) {

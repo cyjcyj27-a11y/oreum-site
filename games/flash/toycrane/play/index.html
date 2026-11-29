@@ -135,6 +135,10 @@ body.playing #oreumFs{display:none}
   -webkit-text-stroke:8px #8a0a4a;paint-order:stroke fill;text-shadow:0 7px 0 #4a0628,0 0 34px rgba(255,79,163,.9)}
 #tag{font-size:clamp(18px,2.4vw,26px);color:#fff;text-shadow:0 2px 0 #4a0628,0 0 10px rgba(255,79,163,.8);white-space:nowrap}
 body.playing #title{display:none}
+html[lang=ru] #tag,html[lang=pt-BR] #tag,html[lang=ja] #tag{white-space:normal;text-align:center;max-width:100%}
+html[lang=ru] #dexN,html[lang=pt-BR] #dexN,html[lang=ja] #dexN{white-space:nowrap}
+html[lang=ja] #logo{font-size:clamp(36px,11vw,128px)}
+@media (max-width:390px) and (orientation:portrait){html[lang=ru] #hud,html[lang=pt-BR] #hud{column-gap:3px}html[lang=ru] .seg b,html[lang=pt-BR] .seg b{padding:6px 3px}}
 
 /* ---------- HOW TO PLAY ---------- */
 #how .sheet{width:min(1000px,100%)}
@@ -209,7 +213,7 @@ body.playing #title{display:none}
   <div id="dexGrid"></div>
 </div></div>
 
-<script src="js/lang.js?v=6"></script>
+<script src="js/lang.js?v=7"></script>
 <script src="assets/game-home.js?v=4" data-top="6" data-left="6" data-fullscreen="1" defer></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/rapier.js"></script>

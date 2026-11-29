@@ -83,6 +83,10 @@
   body.zh #title h1, body.ja #title h1 { font-size: min(17vw, 124px); letter-spacing: 8px; -webkit-text-stroke-width: 4px; }
   body.pt #title h1 { font-size: min(17vw, 120px); letter-spacing: 6px; }
   body.ru #title h1 { font-size: min(13vw, 100px); letter-spacing: 4px; -webkit-text-stroke-width: 4px; }
+  @media (orientation: portrait) and (min-height: 481px) {
+    body.ru:not(.shot) #title, body.pt:not(.shot) #title, body.ja:not(.shot) #title { padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
+    body.ru:not(.shot) #title h1, body.pt:not(.shot) #title h1, body.ja:not(.shot) #title h1 { order: -1; margin: calc(50px + env(safe-area-inset-top)) 0 auto; }
+  }
   body.ru .sheet h3 { font-size: 26px; letter-spacing: 2px; }
   .rec { font-size: 20px; letter-spacing: 2px; color: #ffe066; text-shadow: 0 1px 4px rgba(0,0,0,.9); margin: 0 0 16px; min-height: 18px; }
   .rec:empty { display: none; }

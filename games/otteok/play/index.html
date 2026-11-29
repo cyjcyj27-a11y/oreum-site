@@ -150,6 +150,7 @@ body.playing #oreumFs{display:none}
 @keyframes popup{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}18%{transform:translate(-50%,-70%) scale(1.15);opacity:1}30%{transform:translate(-50%,-75%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-140%) scale(.95);opacity:0}}
 .fcoin{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c0,#ffd34a 55%,#e8a42a);box-shadow:inset 0 0 0 2px #c98a1e}
 #banner{position:fixed;left:50%;top:38%;z-index:6;transform:translate(-50%,-50%);pointer-events:none;text-align:center;font:clamp(40px,7vw,72px)/1.1 'Ttl','Ui',sans-serif;color:#fff;-webkit-text-stroke:12px var(--pinkD);paint-order:stroke fill;white-space:nowrap}
+html[lang=ru] #banner,html[lang=pt-BR] #banner,html[lang=ja] #banner{white-space:normal;width:max-content;max-width:calc(90vw - 30px)}
 #banner small{display:block;font-size:.42em;-webkit-text-stroke-width:7px;margin-top:8px}
 #banner.show{animation:ban 1.8s cubic-bezier(.2,.9,.3,1.2) forwards}
 @keyframes ban{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
@@ -376,7 +377,7 @@ body.playing #oreumFs{display:none}
 <script src="js/factory.js?v=3"></script>
 <script src="js/exchange.js?v=1"></script>
 <script src="js/flow.js?v=1"></script>
-<script src="js/ui.js?v=3"></script>
+<script src="js/ui.js?v=4"></script>
 <script src="js/how.js?v=1"></script>
 <script src="js/world.js?v=3"></script>
 <script>

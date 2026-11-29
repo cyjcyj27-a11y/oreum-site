@@ -125,7 +125,7 @@
     '방귀 로켓 돌진': 'Таран пук-ракетой', '불꽃 고리': 'Огненное кольцо', '불 뿡': 'огненные пуки', '시리얼 파편 12발': '12 осколков хлопьев',
     '따라가는 독구름': 'Самонаводящееся облако', '오라 1.6배': 'Аура x1,6', '뿡 3연발 조준': '3 прицельных пука',
     '체력': 'Здоровье', '배짱': 'Смелость', '힘': 'Сила', '신발': 'Кроссовки', '자석': 'Магнит', '방어': 'Защита', '행운': 'Удача', '부활': 'Воскрешение',
-    '모든 피해': 'Весь урон', '받는 피해': 'Получаемый урон', '카드 새로고침': 'Смена карт',
+    '모든 피해': 'Весь урон', '받는 피해': 'Урон по тебе', '카드 새로고침': 'Смена карт',
     '/초': '/с',
     '모기': 'Комар', '비둘기': 'Голубь', '강아지': 'Щенок', '잔소리 아줌마': 'Тётя-ворчунья', '방독면 청소부': 'Уборщик в противогазе', '양머리 아저씨': 'Дядя в полотенце',
     '맥반석 계란': 'Банное яйцо', '풍선': 'Шарик', '물총 소년': 'Пацан с водомётом', '곰돌이 인형탈': 'Ростовой мишка', '방향제 로봇': 'Робот-освежитель', '새끼 스컹크': 'Скунсёнок',
@@ -158,7 +158,7 @@
     var jf = "local('Hiragino Sans'),local('Hiragino Kaku Gothic ProN'),local('Yu Gothic UI'),local('Yu Gothic'),local('Yu Gothic Medium'),local('YuGothic-Medium'),local('Yu Gothic Regular'),local('YuGothic-Regular'),local('Yu Gothic Bold'),local('YuGothic-Bold'),local('MS PGothic'),local('MS Gothic'),local('Meiryo'),local('Noto Sans JP'),local('Noto Sans CJK JP'),local('Source Han Sans JP')";
     var jr = 'U+2E80-2FFF,U+3000-30FF,U+31F0-31FF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF';
     var sj = document.createElement('style');
-    sj.textContent = "@font-face{font-family:'Cute';src:" + jf + ';unicode-range:' + jr + ';font-weight:400 900}html[lang=ja] *{word-break:normal!important}@media (orientation:portrait){html[lang=ja] #logo .a{font-size:min(19vw,15vh)}html[lang=ja] #logo .b{font-size:min(14.6vw,11.5vh)}}@media (max-height:480px){html[lang=ja] #logo .a{font-size:21vh}html[lang=ja] #logo .b{font-size:16.5vh}}';
+    sj.textContent = "@font-face{font-family:'Cute';src:" + jf + ';unicode-range:' + jr + ';font-weight:400 900}html[lang=ja] *{word-break:normal!important}@media (orientation:portrait){html[lang=ja] #logo .a{font-size:min(16vw,15vh)}html[lang=ja] #logo .b{font-size:min(12.3vw,11.5vh)}}@media (max-height:480px){html[lang=ja] #logo .a{font-size:21vh}html[lang=ja] #logo .b{font-size:16.5vh}}';
     document.head.appendChild(sj);
   } else if (XL) {
     // 게임 글꼴에 없는 악센트 라틴·키릴 글자는 시스템 글꼴로

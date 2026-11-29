@@ -535,6 +535,9 @@
   function word(s) {
     const w = $('word');
     w.textContent = L_(s);
+    w.style.fontSize = '';
+    const ww = w.scrollWidth, room = innerWidth - 28;   // shrink the font when the word is wider than the screen
+    if (ww > room) w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * room / ww).toFixed(1) + 'px';
     w.className = 'on';
     clearTimeout(wordT);
     wordT = setTimeout(() => (w.className = ''), 1300);

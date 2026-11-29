@@ -58,6 +58,8 @@ body:not(.playing) #topbar .game{display:none}
 @media (max-width:900px){#topbar{gap:4px}.stat{padding:0 6px;gap:4px}.stat i{font-size:11px}.stat.coin .coinI{width:11px;height:11px}}
 @media (max-width:900px) and (min-width:561px){.stat{font-size:16px}}
 @media (max-width:400px){.stat{font-size:14px;padding:0 5px}}
+@media (max-width:420px){html[lang=ru] #topbar .stat{font-size:12px;padding:0 4px;gap:3px}html[lang=ru] #topbar .stat i{font-size:10px}}
+@media (max-width:560px){html[lang=ru] .card,html[lang=pt-BR] .card{flex-wrap:wrap;row-gap:2px}html[lang=ru] .card .lv,html[lang=pt-BR] .card .lv{flex-basis:100%;text-align:right}}
 body.tight #topbar .stat.sta{display:none}
 #xpbar{position:fixed;left:0;right:0;top:0;height:10px;background:#0d0e10;border-bottom:2px solid var(--ink);z-index:21}
 #xpbar.hit b{animation:xpHit .25s ease-out}
@@ -243,7 +245,7 @@ body.touch #hint,body:not(.playing) #hint{display:none}
 <script src="js/icons.js?v=1"></script>
 <script src="js/sfx.js?v=1"></script>
 <script src="js/audio.js?v=1"></script>
-<script src="js/game.js?v=5"></script>
+<script src="js/game.js?v=6"></script>
 <script src="/assets/visit.js?v=21" defer></script>
 <script src="/assets/game-events.js?v=4" defer></script>
 </body>

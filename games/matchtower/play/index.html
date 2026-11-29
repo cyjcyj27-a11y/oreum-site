@@ -139,6 +139,8 @@ html[lang=en] #bSubmit,html[lang=pt-BR] #bSubmit,html[lang=ru] #bSubmit{font-siz
 @media (max-height:480px){html[lang=en] #bSubmit,html[lang=pt-BR] #bSubmit,html[lang=ru] #bSubmit{font-size:11px;width:70px;height:70px}html[lang=en] #bClear,html[lang=pt-BR] #bClear,html[lang=ru] #bClear{font-size:13px}html[lang=en] #bDrop,html[lang=pt-BR] #bDrop,html[lang=ru] #bDrop{font-size:18px}}
 /* 포르투갈어 SOLTAR 는 여섯 글자 — 놓기 단추 안에 들게 줄인다 */
 html[lang=pt-BR] #bDrop{font-size:16px}
+@media (max-width:460px){html[lang=pt-BR] .askRow .btn,html[lang=ru] .askRow .btn,html[lang=ja] .askRow .btn{min-width:0;padding-left:8px;padding-right:8px;font-size:18px}}
+@media (max-width:460px){html[lang=pt-BR] .askRow .btn{font-size:15px;letter-spacing:0;padding-left:6px;padding-right:6px}}
 @media (max-height:480px){html[lang=pt-BR] #bDrop{font-size:14px}}
 /* 일본어 全部片付け 가 단추 테두리에 닿지 않게 줄인다 */
 html[lang=ja] #bClear{font-size:17px}
@@ -247,7 +249,7 @@ body.holding #bSubmit,body.judging #ctl,body.judging #keys{display:none}
 <script src="js/audio.js?v=5"></script>
 <script src="js/pile.js?v=2"></script>
 <script src="js/scene.js?v=18"></script>
-<script src="js/game.js?v=20"></script>
+<script src="js/game.js?v=21"></script>
 <script src="/assets/touchlock.js?v=1"></script>
 <script src="/assets/visit.js?v=21" defer></script>
 <script src="/assets/game-events.js?v=4" defer></script>

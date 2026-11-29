@@ -98,6 +98,10 @@
   .chip.on { background: #ffe14d; box-shadow: inset 0 -4px 0 var(--red), 0 2px 0 rgba(0,0,0,.06), 0 4px 6px rgba(40,50,60,.12); }
   .chip:active { transform: translateY(2px); }
   .wins { display: none; align-items: center; gap: 8px; font-size: 20px; }
+  html[lang=ru] .chips, html[lang=pt-BR] .chips, html[lang=ja] .chips { gap: 7px; }
+  html[lang=ru] .chip, html[lang=pt-BR] .chip, html[lang=ja] .chip { padding: 4px 9px 0; }
+  html[lang=ru] .wins, html[lang=pt-BR] .wins, html[lang=ja] .wins { gap: 5px; }
+  html[lang=pt-BR] .chip { font-size: 18px; }
   .wins.on { display: flex; }
   .wins .cnt { font-size: 28px; min-width: 30px; }
   .rows { display: grid; grid-template-columns: 30px 1fr 22px 1fr; gap: 9px 8px; align-items: center; }
@@ -229,7 +233,7 @@
 <div id="toast"></div>
 <script src="js/sfx.js?v=2"></script>
 <script src="js/audio.js?v=2"></script>
-<script src="js/game.js?v=4"></script>
+<script src="js/game.js?v=6"></script>
 <script src="assets/game-home.js?v=3" data-top="6" data-left="6" defer></script>
 <script src="/assets/touchlock.js?v=1"></script>
 <script src="/assets/visit.js?v=21" defer></script>

@@ -155,6 +155,9 @@
   U.banner = function (t, sub) {
     const b = $('banner'); b.innerHTML = ''; b.appendChild(document.createTextNode(t));
     if (sub) { const s = document.createElement('small'); s.textContent = sub; b.appendChild(s); }
+    b.style.fontSize = '';
+    const bw = b.scrollWidth, room = innerWidth / 1.1 - 30;   // shrink the font when the line is wider than the screen
+    if (bw > room) b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * room / bw).toFixed(1) + 'px';
     b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
   };
 
