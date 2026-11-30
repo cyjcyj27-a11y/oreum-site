@@ -72,9 +72,8 @@
     show($('hud'), false); show($('big'), false); show($('banner'), false);
     GAME.toTitle(); U.titleBtns(); show($('title'), true);
   }
-  // ja/pt/ru: shrink the stage name until the top bar fits the screen width
+  // shrink the stage name (then the top-bar parts) until the top bar fits the screen width
   function fitHud() {
-    if (!window.LG3) return;
     const h = $('hud'), n = $('sName'), parts = h.querySelectorAll('.stat,.togs'), over = () => h.scrollWidth > h.clientWidth + 1;
     n.style.fontSize = ''; n.style.display = ''; parts.forEach((p) => { p.style.zoom = ''; });
     let fs = 15;

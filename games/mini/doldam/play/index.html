@@ -288,6 +288,21 @@
     .boardwrap{flex:1 1 auto; min-height:0; min-width:0; width:100%}
   }
 
+  /* 폰 가로(낮은 화면): 오른쪽 칸 넷을 세로 한 줄로 쌓으면 키 설명이 화면 아래로 빠진다 → 두 줄 두 칸으로 놓는다 */
+  @media (max-height:520px) and (min-width:721px){
+    aside.hud{width:310px; display:grid; grid-template-columns:1fr 1fr; align-content:start; gap:9px}
+  }
+  /* 폰 가로: 판이 좁아(약 130px) 끝난 화면·일시정지 글이 판 밖으로 나간다 → 글과 단추를 줄인다 */
+  @media (max-height:520px){
+    .ov{padding:10px 6px; gap:4px; border-radius:16px}
+    .ov h2{font-size:17px; letter-spacing:.06em; line-height:1.15}
+    .ov p{font-size:11px; line-height:1.35; letter-spacing:0}
+    .ov .big{font-size:32px}
+    .ov .rank{font-size:12px}
+    .ov button{font-size:12px; letter-spacing:.04em; padding:8px 14px; margin-top:2px; max-width:100%}
+    .ov .mini{font-size:11px; padding:6px 10px}
+  }
+
   @media (max-width:430px){
     header.bar{padding-left:0; gap:4px}
     .bar a, .bar button{font-size:11px; padding:6px 8px}
