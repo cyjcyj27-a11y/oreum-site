@@ -10,7 +10,23 @@
     bgmG = ac.createGain(); bgmG.gain.value = A.bgmOn ? 0.32 : 0; bgmG.connect(master);
     noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.mp3 = new Audio('audio/kimchi.mp3'); A.mp3.loop = true; A.mp3.volume = 0.3;
+    // 아이폰: 코드로 만든 소리는 다른 앱 음악 위에 섞이고 무음 스위치에 꺼짐 → 재생 모드로 바꿔 게임 소리로 넘어오게
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (IOS && !navigator.audioSession) {
+      const n = 2000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), s = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+      s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+      A.keep = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); A.keep.loop = true;
+      A.keep.play().catch(() => {});
+    }
   };
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // 화면이 가려지면(다른 앱·다른 탭) 소리를 멈추고, 돌아오면 다시
+  document.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+    if (document.hidden) { ac.suspend(); if (A.mp3) A.mp3.pause(); if (A.keep) A.keep.pause(); }
+    else { ac.resume(); if (A.keep) A.keep.play().catch(() => {}); if (A.mp3 && A.bgmOn && A.mode === 'calm') A.mp3.play().catch(() => {}); }
+  });
   A.setSfx = (on) => { A.sfxOn = on; if (sfxG) sfxG.gain.value = on ? 0.7 : 0; };
   A.setBgm = (on) => { A.bgmOn = on; if (bgmG) bgmG.gain.value = on ? 0.32 : 0; if (A.mp3) { if (!on) A.mp3.pause(); else if (A.mode === 'calm') A.mp3.play().catch(() => {}); } };
   function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
