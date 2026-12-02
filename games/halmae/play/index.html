@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>시장바닥</title>
+<link rel="icon" href="assets/logo-oreum.svg">
+<style>
+@font-face{font-family:'Butpen';src:url('fonts/title.woff2') format('woff2');font-display:block}
+@font-face{font-family:'GSans';src:url('fonts/ui_b.woff2') format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'GSans';src:url('fonts/ui_m.woff2') format('woff2');font-weight:400;font-display:block}
+:root{--pop:#ffe92e;--pop2:#ffd400;--red:#d8241e;--ink:#1d1a18;--grn:#2f9a4a;--grn2:#1d6a30;--bk:#d8342a;--paper:#fbfaf4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2420;font-family:'GSans',sans-serif;color:var(--ink);word-break:keep-all}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.hide{display:none!important}
+
+/* ---------- 단추: 형광 노랑 POP 가격표(주), 초록 플라스틱 소쿠리(보조) ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:150px;min-height:52px;padding:10px 26px;font:400 30px/1 'Butpen','GSans',sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#fff86a 0%,var(--pop) 45%,var(--pop2) 100%);border:4px solid var(--red);border-radius:16px 12px 18px 10px/12px 18px 10px 16px;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(160,110,0,.25),0 5px 0 #9a1a14,0 8px 14px rgba(0,0,0,.25);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s,filter .15s;transform:rotate(-1.2deg)}
+.btn::after{content:'';position:absolute;inset:5px;border:2px dashed rgba(216,36,30,.45);border-radius:10px;pointer-events:none}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(4px) rotate(-1.2deg) scale(.97);box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(160,110,0,.25),0 1px 0 #9a1a14;transition-duration:.04s}
+.btn.big{font-size:44px;min-width:230px;min-height:72px;clip-path:polygon(4% 10%,12% 0,22% 8%,34% 0,46% 7%,58% 0,70% 8%,82% 0,92% 9%,100% 18%,96% 34%,100% 50%,96% 66%,100% 82%,92% 92%,82% 100%,70% 93%,58% 100%,46% 93%,34% 100%,22% 92%,12% 100%,4% 90%,0 76%,4% 60%,0 44%,4% 28%,0 14%);border-radius:0;border:0;padding:18px 40px;
+  background:radial-gradient(circle at 50% 40%,#fffbb0 0,var(--pop) 50%,var(--pop2) 100%);box-shadow:none;filter:drop-shadow(0 4px 0 #9a1a14) drop-shadow(0 0 0 var(--red))}
+.btn.big::after{inset:8px;border:3px solid var(--red);border-radius:6px}
+.btn.bk{font:700 20px/1 'GSans',sans-serif;color:#fff;min-width:120px;min-height:46px;border:3px solid var(--grn2);border-radius:10px;
+  background:radial-gradient(circle,rgba(0,40,10,.38) 2.4px,transparent 3px) 0 0/11px 11px,linear-gradient(180deg,#4cc062,var(--grn) 50%,#23843c);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 5px 0 #145a26;text-shadow:0 2px 0 rgba(0,0,0,.35);transform:none}
+.btn.bk::after{inset:3px;border:2px solid rgba(255,255,255,.25);border-radius:7px}
+.btn.bk:active{transform:translateY(4px) scale(.97);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 1px 0 #145a26}
+.btn[disabled]{filter:grayscale(.7) brightness(.9);pointer-events:none}
+
+/* ---------- 상단 HUD: 빨간 플라스틱 바구니 테 ---------- */
+#hud{position:fixed;left:0;right:0;top:0;display:none;align-items:center;gap:8px;padding:6px 10px 14px calc(104px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0));z-index:10;pointer-events:none}
+body.playing #hud{display:flex}
+.stat{display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;color:#fff;font:700 15px/1 'GSans',sans-serif;border-radius:9px;border:2px solid #7a1410;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 3px,transparent 3px 11px),linear-gradient(180deg,#f0544a,var(--bk) 55%,#a82018);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 #6a120e;text-shadow:0 1px 0 rgba(0,0,0,.4);white-space:nowrap}
+.stat b{font:400 20px/1 'Butpen',sans-serif;letter-spacing:.5px}
+.bar{position:relative;width:96px;height:10px;border-radius:5px;background:rgba(0,0,0,.45);overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:5px;transition:width .12s}
+#hpBar i{background:linear-gradient(180deg,#ffb4c6,#ee6f8e)}
+#musBar i{background:linear-gradient(180deg,#fff58a,#ffc000)}
+#musStat.full{animation:mglow .5s infinite alternate}
+@keyframes mglow{from{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 #6a120e,0 0 0 rgba(255,220,0,0)}to{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 #6a120e,0 0 16px rgba(255,220,0,.95)}}
+.spacer{flex:1}
+/* 둥근 단추: 100원 동전 */
+.tog{position:relative;width:38px;height:38px;border-radius:50%;pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 38% 32%,#ffffff 0,#dfe2e6 30%,#aab0b8 75%,#8a9098 100%);
+  box-shadow:0 0 0 3px #8a9098,0 0 0 4px #5a6068,inset 0 0 0 3px rgba(255,255,255,.35),0 3px 0 4px #4a5058;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.tog::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:repeating-conic-gradient(#6a7078 0 3deg,transparent 3deg 9deg);-webkit-mask:radial-gradient(circle,transparent 18px,#000 18.5px);mask:radial-gradient(circle,transparent 18px,#000 18.5px)}
+.tog svg{width:20px;height:20px;position:relative}
+.tog:active{transform:translateY(2px) scale(.94)}
+.tog.off{opacity:.6}
+.tog.off::after{content:'';position:absolute;left:22%;right:22%;top:50%;height:2.5px;margin-top:-1px;background:#3a3e44;border-radius:1px;transform:rotate(-40deg)}
+.tog .pz{font:700 15px/1 'GSans';color:#3a3e44;letter-spacing:1px}
+#bossBar{position:fixed;left:50%;top:52px;transform:translateX(-50%);width:min(520px,60vw);display:none;z-index:9;text-align:center;pointer-events:none}
+#bossBar .nm{font:400 22px/1 'Butpen',sans-serif;color:#fff;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.7);margin-bottom:4px}
+#bossBar .bar{width:100%;height:14px;border:2px solid #fff;border-radius:7px;background:rgba(0,0,0,.55)}
+#bossBar .bar i{background:linear-gradient(180deg,#ff8a6a,#d8241e)}
+body.boss #bossBar{display:block}
+
+/* ---------- 폰 조작 ---------- */
+#pad{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:22px;width:176px;height:176px;border-radius:50%;background:rgba(0,0,0,.32);border:3px solid rgba(255,255,255,.4);display:none;z-index:11;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#dfe2e6 40%,#9aa0a8);box-shadow:0 3px 0 #5a6068}
+.tb{position:fixed;display:none;z-index:11;border-radius:50%;color:#fff;font:700 15px/1 'GSans';align-items:center;justify-content:center;touch-action:none;
+  background:radial-gradient(circle,rgba(0,40,10,.3) 2px,transparent 2.6px) 0 0/9px 9px,rgba(47,154,74,.55);border:3px solid rgba(255,255,255,.7);box-shadow:0 4px 0 rgba(20,90,38,.8);text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.tb.on{background:rgba(255,233,46,.85);color:var(--ink);text-shadow:none}
+#bAtk{right:calc(22px + env(safe-area-inset-right));bottom:30px;width:96px;height:96px;font:400 26px/1 'Butpen'}
+#bHeavy{right:calc(126px + env(safe-area-inset-right));bottom:22px;width:64px;height:64px}
+#bDodge{right:calc(110px + env(safe-area-inset-right));bottom:100px;width:60px;height:60px}
+#bMusou{right:calc(28px + env(safe-area-inset-right));bottom:140px;width:70px;height:70px;font:400 18px/1 'Butpen';background:rgba(120,90,0,.55)}
+#bMusou.full{background:radial-gradient(circle,#fff8a0,#ffc000);color:var(--ink);animation:mglow .5s infinite alternate;text-shadow:none}
+#bWep{right:calc(186px + env(safe-area-inset-right));bottom:100px;width:54px;height:54px;font-size:13px}
+body.touch.playing #pad,body.touch.playing .tb{display:flex}
+body.touch.playing #pad{display:block}
+body.ui #pad,body.ui .tb,body.paused #pad,body.paused .tb{display:none!important}
+body.playing #oreumFs{display:none}
+#keys{position:fixed;right:12px;bottom:10px;color:rgba(255,255,255,.75);font:400 12px/1.6 'GSans';text-align:right;text-shadow:0 1px 2px #000;display:none;z-index:5;pointer-events:none}
+body.playing:not(.touch) #keys{display:block}
+#wepName{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:12px;display:none;z-index:6;pointer-events:none}
+body.playing:not(.touch) #wepName{display:flex}
+
+/* ---------- 화면 글자 ---------- */
+#pops{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.pop{position:absolute;left:0;top:0;font:400 30px/1 'Butpen',sans-serif;color:#fff;-webkit-text-stroke:6px #1d1a18;paint-order:stroke fill;white-space:nowrap}
+.pop.big{font-size:46px;color:var(--pop)}
+.pop.heal{font:700 20px/1 'GSans';color:#8af07a;-webkit-text-stroke:4px #1d3a18}
+#combo{position:fixed;right:calc(28px + env(safe-area-inset-right));top:34%;text-align:right;z-index:8;pointer-events:none;opacity:0;transition:opacity .25s}
+#combo b{display:block;font:400 64px/1 'Butpen',sans-serif;color:var(--pop);-webkit-text-stroke:8px #1d1a18;paint-order:stroke fill}
+#combo span{font:700 20px/1 'GSans';color:#fff;-webkit-text-stroke:4px #1d1a18;paint-order:stroke fill;letter-spacing:2px}
+#combo.on{opacity:1}
+#combo.bump b{animation:bump .18s}
+@keyframes bump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+#banner{position:fixed;left:0;right:0;top:30%;text-align:center;z-index:12;pointer-events:none;opacity:0}
+#banner .s{font:700 22px/1 'GSans';color:#fff;letter-spacing:6px;-webkit-text-stroke:4px #1d1a18;paint-order:stroke fill}
+#banner .m{font:400 88px/1.1 'Butpen',sans-serif;color:#fff;-webkit-text-stroke:10px #1d1a18;paint-order:stroke fill;text-shadow:0 8px 0 #d8241e}
+#banner .l{display:inline-block;margin-top:14px;font:700 22px/1.3 'GSans';background:#fff;padding:10px 18px;border-radius:14px;border:3px solid #1d1a18;position:relative}
+#banner.show{animation:ban 2.6s forwards}
+@keyframes ban{0%{opacity:0;transform:scale(1.6)}10%{opacity:1;transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+#musouBan{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:12;pointer-events:none;opacity:0}
+#musouBan b{position:relative;font:400 110px/1 'Butpen',sans-serif;color:var(--pop);-webkit-text-stroke:5px #d8241e;paint-order:stroke fill;letter-spacing:6px;text-shadow:0 0 18px rgba(255,200,0,.8),0 4px 10px rgba(120,20,0,.45)}
+#musouBan.show{animation:mban 1.6s forwards}
+@keyframes mban{0%{opacity:0;transform:scale(2.2) rotate(-4deg)}12%{opacity:1;transform:scale(1) rotate(-2deg)}75%{opacity:1}100%{opacity:0;transform:scale(1.05) rotate(-2deg)}}
+#bigKO{position:fixed;left:0;right:0;top:20%;text-align:center;z-index:12;pointer-events:none;opacity:0;font:400 96px/1 'Butpen',sans-serif;color:var(--pop);-webkit-text-stroke:10px #1d1a18;paint-order:stroke fill}
+#bigKO.show{animation:ban 1.6s forwards}
+#say{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:12;pointer-events:none;opacity:0;font:700 24px/1.3 'GSans';background:#fff;padding:12px 20px;border-radius:18px;border:4px solid #1d1a18;white-space:nowrap}
+#say::after{content:'';position:absolute;left:40px;bottom:-18px;border:9px solid transparent;border-top-color:#1d1a18}
+#say.show{animation:ban 2.4s forwards}
+#toast{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);z-index:12;pointer-events:none;opacity:0;font:400 34px/1 'Butpen';color:#fff;-webkit-text-stroke:6px #1d1a18;paint-order:stroke fill}
+#toast.show{animation:ban 1.2s forwards}
+#hurt{position:fixed;inset:0;pointer-events:none;z-index:7;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 50%,rgba(220,0,0,.55) 100%);opacity:0;transition:opacity .35s}
+#hurt.on{opacity:1;transition:none}
+#go{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9;pointer-events:none;display:none;font:400 64px/1 'Butpen';color:var(--pop);-webkit-text-stroke:8px #1d1a18;paint-order:stroke fill;animation:gob .7s infinite alternate}
+@keyframes gob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-12px)}}
+
+/* ---------- 창: 가게 벽 농협 달력 뒷면 ---------- */
+.scr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;padding:40px 16px 50px}
+.scr.on{display:flex}
+.scr.dim{background:rgba(20,14,10,.45)}
+.sheet{position:relative;background:linear-gradient(180deg,#fff 0,var(--paper) 100%);border-radius:4px;padding:34px 30px 24px;max-width:min(560px,94vw);max-height:100%;overflow:auto;
+  box-shadow:0 2px 0 #d8d0c0,0 4px 0 #c8c0b0,0 12px 30px rgba(0,0,0,.35);transform:rotate(-.6deg);animation:pin .2s cubic-bezier(.34,1.56,.64,1)}
+.sheet::before{content:'';position:absolute;left:18px;right:18px;top:-8px;height:22px;background:radial-gradient(circle at 50% 70%,#6a6e74 0 4px,#2a2a2e 4.5px 6px,transparent 6.5px) 0 0/26px 22px;}
+.sheet::after{content:'';position:absolute;left:0;right:0;top:14px;height:2px;background:repeating-linear-gradient(90deg,#d8d0c0 0 6px,transparent 6px 10px)}
+@keyframes pin{from{transform:rotate(-.6deg) scale(.85);opacity:0}to{transform:rotate(-.6deg) scale(1);opacity:1}}
+.sheet h2{margin:4px 0 12px;font:400 44px/1.1 'Butpen',sans-serif;color:var(--red);text-align:center}
+.sheet h3{margin:0 0 8px;font:400 26px/1.2 'Butpen',sans-serif;color:var(--ink)}
+.sheet p{margin:6px 0;font:400 17px/1.5 'GSans'}
+.sheet .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.mk,.sheet .mk{font:400 24px/1.4 'Butpen',sans-serif}
+.mk.r{color:var(--red)}
+.list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 17px/1.3 'GSans';border-bottom:2px dashed #d8d0c0;padding:6px 2px}
+.li .v{font:400 24px/1 'Butpen';color:var(--red)}
+.xbtn{position:absolute;right:12px;top:22px}
+.shopIt{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:2px dashed #d8d0c0}
+.shopIt .nm{font:400 26px/1 'Butpen';min-width:84px;white-space:nowrap}
+.shopIt .ds{font:400 14px/1.3 'GSans';color:#555;flex:1}
+.pips{display:flex;gap:4px}
+.pips i{width:12px;height:12px;border-radius:50%;border:2px solid var(--red)}
+.pips i.on{background:var(--red)}
+.shopIt .btn.bk{min-width:96px;min-height:40px;font-size:17px}
+.shopIt .btn.bk.no{filter:grayscale(.6);color:#ffb0a8}
+.gc{display:inline-block;width:1em;height:1em;margin-right:.25em;vertical-align:-.14em;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 50% 50%,#ffe46a 0 38%,#f0b417 40% 52%,#ffd84a 54% 66%,#c98a0a 68% 100%);
+  box-shadow:inset 0 .08em 0 rgba(255,255,255,.7),inset 0 -.08em 0 rgba(120,70,0,.5),0 .06em 0 #8a5a00}
+.stat .gc{width:20px;height:20px;margin-right:0}
+#coinTop{font:400 26px/1 'Butpen';color:var(--ink);text-align:center;margin-bottom:6px}
+
+/* ---------- 처음 화면 ---------- */
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;z-index:15;pointer-events:none}
+body.playing #title,body.ui #title{display:none}
+#logo{position:absolute;left:6vw;top:14vh;text-align:left;pointer-events:none}
+#logo .t{font:400 min(20vw,170px)/1 'Butpen',sans-serif;color:var(--pop);-webkit-text-stroke:min(1.6vw,13px) #1d1a18;paint-order:stroke fill;text-shadow:0 min(1.2vw,10px) 0 #d8241e;letter-spacing:2px;transform:rotate(-4deg);display:block}
+#title .btns{position:absolute;right:9vw;top:58vh;display:flex;flex-direction:column;gap:14px;align-items:center;pointer-events:auto}
+#title .tg{position:absolute;right:16px;top:12px;display:flex;gap:12px;pointer-events:auto}
+#rotate{position:fixed;inset:0;background:#2a2420;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;color:#fff;font:700 20px/1.4 'GSans';pointer-events:auto}
+@media (orientation:portrait) and (max-width:900px){body.touch #rotate{display:flex}}
+html.ol-land body.touch #rotate{display:none!important}
+
+/* 설명 창 */
+#how .sheet{max-width:min(860px,96vw);width:860px}
+#how .cells{display:flex;gap:16px;margin:6px 0 4px}
+#how .howi{margin:0 0 10px;font:400 17px/1.5 'GSans';text-align:center;color:#3a332c}
+#how .cell{flex:1;text-align:center}
+#how .pic{position:relative;height:150px;border-radius:8px;overflow:hidden;background:#2a2420 center/cover no-repeat;border:3px solid var(--ink)}
+#how .pic img{width:100%;height:100%;object-fit:cover;display:block}
+#how .cell p{font:400 18px/1.45 'GSans';margin-top:10px}
+#how .cell b{font:400 30px/1 'Butpen';color:var(--red)}
+/* 결과 카드 */
+#endScr .sheet{max-width:min(760px,96vw)}
+#endWrap{display:flex;gap:18px;align-items:center}
+#cardImg{width:min(300px,40vw);border:3px solid var(--ink);border-radius:6px;display:block}
+#endTxt .list{max-height:240px;overflow:auto}
+#endTxt .li{font-size:15px;padding:3px 2px}#endTxt .li .v{font-size:20px}
+#endR{flex:1}
+
+/* 폰 가로 */
+@media (max-height:480px){
+  .btn{font-size:6.4vh;min-height:11vh;padding:1.6vh 4vh;min-width:auto}
+  .btn.big{font-size:8.4vh;min-height:14vh;padding:2.4vh 6vh;min-width:auto}
+  .btn.bk{font-size:4.6vh;min-height:10vh;min-width:auto}
+  #title .btns{top:46vh;flex-direction:row;right:6vw}
+  #logo{top:8vh}
+  #logo .t{font-size:30vh}
+  #hud{gap:5px;padding-right:8px}
+  .stat{height:28px;font-size:12px;padding:0 7px;gap:4px}.stat b{font-size:16px}.bar{width:52px}
+  .tog{width:32px;height:32px}.tog::before{-webkit-mask:radial-gradient(circle,transparent 15px,#000 15.5px);mask:radial-gradient(circle,transparent 15px,#000 15.5px)}
+  .sheet{padding:26px 22px 16px;max-height:calc(100vh - 70px)}
+  .sheet h2{font-size:8vh;margin:0 0 1vh}
+  .sheet p{font-size:3.8vh}
+  .li{font-size:4.2vh;padding:.6vh 2px}.li .v{font-size:6vh}
+  #clList{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:0}
+  #clList .li:first-child{grid-column:1/-1}
+  .sheet .row{margin-top:2vh}
+  .shopIt{padding:.8vh 4px}.shopIt .nm{font-size:6.4vh}.shopIt .ds{font-size:3.6vh}
+  #coinTop{font-size:6vh;position:absolute;left:24px;top:28px}
+  #shopScr .sheet{width:min(720px,92vw);max-width:none}
+  #shopList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+  #shopScr .shopRow{display:none}
+  .shopIt{gap:8px}.shopIt .nm{min-width:0;font-size:5.6vh}.shopIt .ds{font-size:3.3vh}.pips i{width:9px;height:9px}
+  .shopIt .btn.bk{min-width:0;min-height:9vh;font-size:4.2vh;padding:1vh 2.4vh}
+  .scr{padding:34px 140px 34px 140px}
+  #banner .m{font-size:17vh}#banner .s{font-size:4.4vh}#banner .l{font-size:4.6vh}
+  #musouBan b{font-size:20vh}
+  #bigKO{font-size:18vh}
+  #combo b{font-size:12vh}
+  #pad{width:150px;height:150px;bottom:14px}
+  #bAtk{width:82px;height:82px;bottom:20px}
+  #bHeavy{bottom:14px;right:calc(112px + env(safe-area-inset-right))}
+  #bDodge{bottom:84px;right:calc(100px + env(safe-area-inset-right))}
+  #bMusou{bottom:112px;width:60px;height:60px;font-size:16px}
+  #bWep{bottom:84px;right:calc(166px + env(safe-area-inset-right))}
+  #how .pic{height:26vh}
+  #endScr .sheet{padding:22px 20px 14px}
+  #endH{display:none}
+  #cardImg{height:calc(100vh - 110px);width:auto}
+  #endTxt .list{display:none}
+  #endTxt .mk{font-size:5.8vh;margin:1vh 0}
+  #endR{flex:1}
+  #endScr .row{margin-top:2vh}
+  #how .cell p{font-size:3.4vh}
+  #how .howi{font-size:3.3vh;margin:0 0 1vh;line-height:1.35}
+  #how.scr{padding:10px 64px}#how .sheet{padding-top:22px;max-height:calc(100vh - 20px);width:auto;max-width:none}#how h2{text-align:left;padding-left:6px}#how .row{position:absolute;right:22px;top:20px;margin:0}#how .row .btn{min-height:9vh;font-size:5.4vh;padding:1vh 4vh}#how .pic{height:18vh}#how .cell p{margin-top:.6vh}
+  html:not([lang=ko]) #how .cell p{font-size:3vh;line-height:1.3;margin-top:1vh}html:not([lang=ko]) #how .cell b{font-size:5.6vh}html:not([lang=ko]) #how .pic{height:18vh}
+  #bossBar{top:42px}
+  #say{top:76px;font-size:4.6vh}
+}
+@media (max-width:760px) and (min-height:481px){ #hud{flex-wrap:wrap;row-gap:4px} }
+html[lang=ru] .tb,html[lang=pt-BR] .tb{font-size:11px;letter-spacing:-.2px}html[lang=ru] #bWep,html[lang=pt-BR] #bWep{font-size:11px}html[lang=ru] #bAtk,html[lang=pt-BR] #bAtk{font-size:20px}html[lang=ru] #bMusou,html[lang=pt-BR] #bMusou{font-size:15px}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="pops"></div>
+<div id="hurt"></div>
+
+<div id="hud">
+  <div class="stat" id="zoneStat"><b id="zoneName">야채골목</b><span id="zoneCnt">0/70</span></div>
+  <div class="stat">기력 <div class="bar" id="hpBar"><i></i></div></div>
+  <div class="stat" id="musStat">필살기 <div class="bar" id="musBar"><i></i></div></div>
+  <div class="stat">KO <b id="koN">0</b></div>
+  <div class="stat"><i class="gc"></i><b id="coinN">0</b></div>
+  <div class="spacer"></div>
+  <button class="tog" id="tHow" aria-label="how to play"><span class="pz">?</span></button>
+  <button class="tog" id="tPause"><span class="pz">❚❚</span></button>
+  <button class="tog tBgm"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.5l11-2.5v12" fill="none" stroke="#3a3e44" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="6.3" cy="17.8" rx="3.4" ry="2.7" fill="#3a3e44"/><ellipse cx="17.3" cy="15.3" rx="3.4" ry="2.7" fill="#3a3e44"/></svg></button>
+  <button class="tog tSfx"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="#3a3e44"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="#3a3e44" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
+<div id="bossBar"><div class="nm" id="bossNm"></div><div class="bar"><i id="bossHp"></i></div></div>
+<div id="combo"><b id="comboN">0</b><span>HIT</span></div>
+<div id="banner"><div class="s" id="banS"></div><div class="m" id="banM"></div><div class="l hide" id="banL"></div></div>
+<div id="musouBan"><b id="musouT"></b></div>
+<div id="bigKO"></div>
+<div id="say"></div>
+<div id="toast"></div>
+<div id="go">GO</div>
+<div class="stat" id="wepName">무기 <b id="wepN">고무장갑</b></div>
+<div id="keys">WASD 이동 · 클릭 공격 · 우클릭 강공 · Space 구르기<br>Q 필살기 · Tab 무기 · Esc 멈춤</div>
+
+<div id="pad"><div id="knob"></div></div>
+<div class="tb" id="bAtk">공격</div>
+<div class="tb" id="bHeavy">강공</div>
+<div class="tb" id="bDodge">구르기</div>
+<div class="tb" id="bMusou">필살기</div>
+<div class="tb" id="bWep">무기</div>
+
+<div id="title">
+  <div id="logo"><span class="t">시장바닥</span></div>
+  <div class="tg">
+    <button class="tog tBgm"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.5l11-2.5v12" fill="none" stroke="#3a3e44" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="6.3" cy="17.8" rx="3.4" ry="2.7" fill="#3a3e44"/><ellipse cx="17.3" cy="15.3" rx="3.4" ry="2.7" fill="#3a3e44"/></svg></button>
+    <button class="tog tSfx"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="#3a3e44"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="#3a3e44" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="btns">
+    <button class="btn big" id="bStart">START</button>
+    <button class="btn bk hide" id="bNew">새로 시작</button>
+  </div>
+</div>
+
+<div class="scr dim" id="how"><div class="sheet">
+  <h2>HOW TO PLAY</h2>
+  <p class="howi">할머니가 되어 시장 골목에 몰려드는 상인 떼를 하찮은 무기로 날려 버리는 3D 액션게임입니다. 골목마다 상인을 다 쓰러뜨리면 가게 주인이 나오고, 여덟 골목을 다 지나면 김장이 끝나요.</p>
+  <div class="cells">
+    <div class="cell"><div class="pic"><img id="howImg1" alt=""></div><p><b>때려라</b><br><span class="kb">클릭 연타 공격<br>우클릭 강공 · Space 구르기</span><span class="tc">공격 단추 연타<br>강공 · 구르기</span></p></div>
+    <div class="cell"><div class="pic"><img id="howImg2" alt=""></div><p><b>필살기</b><br>노란 막대가 차면<br><span class="kb">Q</span><span class="tc">필살기 단추</span></p></div>
+    <div class="cell"><div class="pic"><img id="howImg3" alt=""></div><p><b>깎아라</b><br>상인을 다 쓰러뜨리면<br>가게 주인 등장</p></div>
+  </div>
+  <div class="row"><button class="btn" id="howOk">OK</button></div>
+</div></div>
+
+<div class="scr dim" id="pauseScr"><div class="sheet">
+  <h2>멈춤</h2>
+  <div class="row"><button class="btn" id="pResume">계속</button><button class="btn bk" id="pShop">상점</button><button class="btn bk" id="pHow">?</button><button class="btn bk" id="pHome">처음 화면</button></div>
+</div></div>
+
+<div class="scr dim" id="clearScr"><div class="sheet">
+  <h2 id="clT">야채골목 끝</h2>
+  <div class="list" id="clList"></div>
+  <div class="row"><button class="btn bk" id="clShop">상점</button><button class="btn" id="clNext">다음 골목</button></div>
+</div></div>
+
+<div class="scr dim" id="shopScr"><div class="sheet">
+  <button class="tog xbtn" id="shopX"><span class="pz">✕</span></button>
+  <h2>상점</h2>
+  <div id="coinTop"><i class="gc"></i>0</div>
+  <div id="shopList"></div>
+  <div class="row shopRow"><button class="btn" id="shopClose">닫기</button></div>
+</div></div>
+
+<div class="scr dim" id="overScr"><div class="sheet">
+  <h2>GAME OVER</h2>
+  <p class="mk" style="text-align:center" id="overT"></p>
+  <div class="row"><button class="btn" id="oRetry">RETRY</button><button class="btn bk" id="oShop">상점</button><button class="btn bk" id="oHome">처음 화면</button></div>
+</div></div>
+
+<div class="scr dim" id="endScr"><div class="sheet">
+  <h2 id="endH">김장 끝</h2>
+  <div id="endWrap"><img id="cardImg" alt=""><div id="endR"><div id="endTxt"></div>
+  <div class="row"><button class="btn" id="eSave">저장</button><button class="btn bk" id="eShare">공유</button><button class="btn bk" id="eHome">처음 화면</button></div></div></div>
+</div></div>
+
+<div id="rotate"><div>폰을 가로로 돌려 주세요</div><button class="btn" id="rotBtn">가로로 보기</button></div>
+
+<script src="assets/touchlock.js"></script>
+<script src="assets/landscape.js"></script>
+<script src="assets/game-home.js" data-top="6" data-left="6" data-fullscreen="1" defer></script>
+<script src="js/lang.js?v=2"></script>
+<script src="js/i18n/en.js?v=2"></script>
+<script src="js/i18n/zh.js?v=2"></script>
+<script src="js/i18n/ja.js?v=2"></script>
+<script src="js/i18n/pt.js?v=2"></script>
+<script src="js/i18n/ru.js?v=2"></script>
+<script src="lib/three.min.js"></script>
+<script src="js/clay.js?v=1"></script>
+<script src="js/render.js?v=1"></script>
+<script src="js/doll.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/market.js?v=2"></script>
+<script src="js/mobs.js?v=1"></script>
+<script src="js/boss.js?v=2"></script>
+<script src="js/fx.js?v=1"></script>
+<script src="js/audio.js?v=2"></script>
+<script src="js/input.js?v=1"></script>
+<script src="js/card.js?v=2"></script>
+<script src="js/ui.js?v=2"></script>
+<script src="js/game.js?v=2"></script>
+<script>
+TDOM(document.body); if (LG !== 'ko') document.title = T('시장바닥');
+function fitLogo() { const t = document.querySelector('#logo .t'); if (!t) return; t.style.fontSize = ''; let f = parseFloat(getComputedStyle(t).fontSize), n = 0; while (t.getBoundingClientRect().right > Math.min(innerWidth * 0.95, innerWidth - 120) && f > 20 && n++ < 60) { f *= 0.94; t.style.fontSize = f + 'px'; } }
+if (LG !== 'ko') { addEventListener('resize', fitLogo); document.fonts.ready.then(fitLogo); }
+const FS = LG === 'ko' ? '' : ' ' + T('시장바닥') + T('상인') + '0';
+Promise.all([document.fonts.load('400 40px Butpen', 'A' + FS), document.fonts.load('700 40px GSans', 'A' + FS)]).catch(() => {}).then(() => { if (!/noinit/.test(location.search)) GAME.init(); });
+</script>
+<script src="/assets/visit.js?v=21" defer></script>
+<script src="/assets/game-events.js?v=4" defer></script>
+</body>
+</html>
