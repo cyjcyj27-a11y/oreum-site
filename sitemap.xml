@@ -5759,6 +5759,10 @@
     <loc>https://oreumgames.com/guide/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/guide/"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -5768,8 +5772,64 @@
     <loc>https://oreumgames.com/en/guide/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/guide/"/>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/zh/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/guide/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/ja/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/guide/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/pt/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/guide/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/ru/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/guide/"/>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
