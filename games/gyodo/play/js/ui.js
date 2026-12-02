@@ -144,6 +144,7 @@
   syncTogs();
   $('rotBtn').onclick = function () { if (window.OL && OL.go) OL.go(); };
   document.addEventListener('keydown', function (e) {
+    if (howOn) { if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') { e.preventDefault(); $('hOk').onclick(); } return; }
     if (e.key >= '1' && e.key <= '6') { var k = D.TORDER[+e.key - 1]; if (GYL.unlocked(k)) { G.tool = G.tool === k ? null : k; refresh(); } }
     else if (e.key === ' ' && G.phase === 'build') { e.preventDefault(); $('next').onclick(); }
     else if (e.key === 'Escape') { G.tool = null; G.sel = null; refresh(); }
@@ -207,7 +208,170 @@
     });
     show('intro');
   }
-  $('iGo').onclick = function () { AU.init(); AU.play('click'); hide('intro'); G.phase = 'build'; refresh(); };
+  $('iGo').onclick = function () { AU.init(); AU.play('click'); hide('intro'); var go = function () { G.phase = 'build'; refresh(); }; if (!prog.how) openHow(go); else go(); };
+
+  // ── HOW TO PLAY(처음 한 번 + ? 단추): 칸마다 실제 게임 그림으로 한 동작을 되풀이
+  var howOn = false, howThen = null, howIc = {};
+  (function () {
+    var ps = document.querySelectorAll('#how .step p');
+    function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    document.querySelector('#how .lead').innerHTML = esc(L(D.HOWK[6])).replace('▶', '<span class="pl">▶</span>');
+    for (var i = 0; i < 3; i++) ps[i].innerHTML = '<b>' + (i + 1) + '</b>' + [0, 1].map(function (j) { return esc(L(D.HOWK[i * 2 + j])).replace('▶', '<span class="pl">▶</span>').replace(/ = /g, ' = ').replace('GAME OVER', 'GAME OVER'); }).join('<br>');
+  })();
+  function openHow(then) {
+    howThen = then; howOn = true; show('how');
+    var cvs = document.querySelectorAll('#how .step canvas'), t0 = performance.now();
+    (function loop(now) {
+      if (!howOn || !$('how').classList.contains('show')) { howOn = false; return; }
+      var t = Math.max(0, (now - t0) / 1000);
+      how1(cvs[0], t % 4.6, fitCv(cvs[0])); how2(cvs[1], t % 7, fitCv(cvs[1])); how3(cvs[2], t % 6.5, fitCv(cvs[2]));
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+  // 그림판 해상도를 보이는 크기에 맞춘다(줄여 그리면 도트가 빠져 보임). 그림은 가로 8칸 = 256 단위
+  function fitCv(cv) { var w = Math.max(256, Math.round(cv.clientWidth * Math.min(2, window.devicePixelRatio || 1))); if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * 0.75); } return w / 256; }
+  function closeHow() { if (!howOn) return; howOn = false; hide('how'); prog.how = 1; save(); var f = howThen; howThen = null; if (f) f(); }
+  $('hOk').onclick = function () { AU.init(); AU.play('click'); closeHow(); };
+  $('bHow').onclick = function () { if (howOn) return; AU.init(); AU.play('click'); var was = G.paused; G.paused = true; openHow(function () { G.paused = was; }); };
+
+  // 칸 중심 좌표를 잇는 꺾은선 위 거리 d 의 자리
+  function along(pts, d) {
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], sl = Math.abs(dx) + Math.abs(dy);
+      if (d <= sl || i === pts.length - 1) { var u = Math.min(1, d / sl); return { x: a[0] + dx * u, y: a[1] + dy * u, dir: Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 3) : (dy > 0 ? 0 : 1) }; }
+      d -= sl;
+    }
+  }
+  function kf(keys, t) {
+    for (var i = 1; i < keys.length; i++) if (t < keys[i][0]) { var a = keys[i - 1], b = keys[i], u = (t - a[0]) / (b[0] - a[0]); u = u * u * (3 - 2 * u); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }
+    var l = keys[keys.length - 1]; return [l[1], l[2]];
+  }
+  function guardAt(x, y, lv) { return { type: 'guard', x: x, y: y, lv: lv || 0, dir: 0, act: 0, hp: 0, ang: 0 }; }
+  function inmate(type) { return { type: type, hp: 1, max: 1, hit: 0, smoke: 0, rev: false, state: 'run', t: 0, dir: 2, fr: 0, x: 0, y: 0 }; }
+  // 교도관이 수갑을 던져 잡기: ths 던진 시각들(0.3초 날아감), 마지막 수갑에 검거
+  function cuffs(g, e, ths, pos, t, proj, fx) {
+    var n = 0;
+    ths.forEach(function (t0) {
+      var u = t - t0, hp = pos(t0 + 0.3);
+      if (u >= 0 && u < 0.25) { g.act = 0.25 - u; var dx = hp.x - g.x - 0.5, dy = hp.y - g.y - 0.5; g.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 3) : (dy > 0 ? 0 : 1); }
+      if (u >= 0 && u < 0.3) { var k = u / 0.3, sx = g.x + 0.5, sy = g.y + 0.2; proj.push({ k: 'cuff', x: sx + (hp.x - sx) * k, y: sy + (hp.y - 0.4 - sy) * k, t: u }); }
+      if (u >= 0.3) { n++; if (u < 0.42) e.hit = 0.1; }
+    });
+    e.hp = 1 - n / ths.length;
+    var tc = ths[ths.length - 1] + 0.3;
+    if (t >= tc) { e.state = 'caught'; e.t = t - tc; }
+    return tc;
+  }
+  function coinFx(e, t, tc, fx) { if (t >= tc && t - tc < 0.9) fx.push({ k: 'coin', x: e.x, y: e.y - 0.6, t: t - tc, life: 0.9, v: 6 }); }
+  // 손가락 대신 도트 화살표(누를 때 한 칸 내려감) + 누른 자리 고리
+  var ARW = ['X', 'XX', 'XWX', 'XWWX', 'XWWWX', 'XWWWWX', 'XWWWWWX', 'XWWWWWWX', 'XWWWWXXXX', 'XWXWWX', 'XX XWWX', 'X  XWWX', '    XWWX', '    XXX'];
+  function arrow(c, h, x, y, taps, t) {
+    var down = false;
+    taps.forEach(function (t0) {
+      var u = t - t0; if (u < 0 || u > 0.4) return; if (u < 0.15) down = true;
+      h.ring(Math.round(x), Math.round(y), 5 + u * 34, 'rgba(255,255,255,' + (1 - u / 0.4).toFixed(2) + ')');
+    });
+    x = Math.round(x); y = Math.round(y) + (down ? 1 : 0);
+    ARW.forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (row[i] !== ' ') h.P(x + i, y + j, 1, 1, row[i] === 'X' ? '#0b0d0f' : '#ffffff'); });
+  }
+  function ic(type) {
+    if (!howIc[type]) { var cv = document.createElement('canvas'); cv.width = cv.height = 80; GYD.icon(cv, type); howIc[type] = cv; }
+    return howIc[type];
+  }
+  function txt(c, s, x, y, px, col, font, al) { c.font = px + 'px ' + (font || 'Mulmaru') + ', monospace'; c.textAlign = al || 'center'; c.fillStyle = col; c.fillText(s, x, y); }
+
+  // 1. 수감자는 빨간 점선을 따라 담 틈으로, 교도관 수갑에 검거 +6
+  var H1P = [[11.6, 3.5], [15.5, 3.5], [15.5, 5.5], [19.5, 5.5]];
+  var H1D = [[11, 3], [12, 3], [13, 3], [14, 3], [15, 3], [15, 4], [15, 5], [16, 5], [17, 5], [18, 5], [19, 5]];
+  function how1(cv, t, k) {
+    var g = guardAt(17, 3), e = inmate('normal'), proj = [], fx = [];
+    function pos(tt) { return along(H1P, tt * 2.4); }
+    var tc = cuffs(g, e, [1.2, 1.75], pos, t, proj, fx), p = pos(Math.min(t, tc));
+    e.x = p.x; e.y = p.y; e.dir = p.dir; e.fr = Math.min(t, tc) * 2.4 * 7;
+    coinFx(e, t, tc, fx);
+    GYD.scene(cv, { cx: 12, cy: 2, k: k, t: t, path: H1D, towers: [g], enemies: e.state === 'caught' && e.t > 1 ? [] : [e], proj: proj, fx: fx });
+  }
+
+  // 2. 장비 칸을 누르고 바닥을 두 번(폰) → 철문, 길이 돌아감. 교도관을 누르면 UP
+  var H2A = [[13, 5], [14, 5], [15, 5], [16, 5], [17, 5], [18, 5], [19, 5]];
+  var H2B = [[13, 5], [14, 5], [15, 5], [16, 5], [16, 6], [17, 6], [18, 6], [19, 6]];
+  var H2K = [[0, 120, 170], [0.6, 225, 112], [0.85, 225, 112], [1.4, 112, 118], [2.5, 112, 118], [3.1, 48, 40], [3.7, 48, 40], [4.2, 96, 60], [5.0, 96, 60], [5.8, 150, 178], [7, 150, 178]];
+  function how2(cv, t, k) {
+    var lv = t >= 4.4 ? 1 : 0, g = guardAt(15, 3, lv), placed = t >= 2.1, sel = t >= 3.3 && t < 5.6, tw = [g], fx = [];
+    if (placed) tw.push({ type: 'door', x: 17, y: 5, lv: 0, hp: 3, dir: 0, act: 0, ang: 0 });
+    if (t >= 2.1 && t < 2.45) fx.push({ k: 'dust', x: 17.5, y: 5.7, t: t - 2.1, life: 0.35 });
+    var ap = kf(H2K, t);
+    GYD.scene(cv, {
+      cx: 14, cy: 2, k: k, t: t, path: placed ? H2B : H2A, towers: tw, fx: fx, sel: sel ? g : null,
+      hover: t >= 1.5 && t < 2.1 ? { x: 17, y: 5, ok: true } : null,
+      ui: function (c, h) {
+        // 오른쪽 장비 칸(사물함 철판)
+        h.P(192, 0, 64, 192, '#30353c'); h.P(192, 0, 3, 192, '#121417');
+        [['guard', 10], ['door', 84]].forEach(function (s) {
+          var on = s[0] === 'door' && t >= 0.6 && t < 2.1, x = 200, y = s[1], w = 50, hh = 66, d = D.TOWERS[s[0]];
+          h.P(x, y, w, hh, '#0b0d0f'); h.P(x + 2, y + 2, w - 4, hh - 5, on ? '#d9a520' : '#4a5560');
+          h.P(x + 2, y + 2, w - 4, 2, on ? '#ffd060' : '#6c7a87'); h.P(x + 2, y + hh - 5, w - 4, 2, on ? '#8a5c10' : '#343c45');
+          c.drawImage(ic(s[0]), x + 7, y + 5, 36, 36);
+          h.P(x + 9, y + 47, 7, 7, '#7a5a10'); h.P(x + 10, y + 48, 5, 5, '#ffd84a');
+          txt(c, String(d.cost), x + 19, y + 55, 12, on ? '#1b1d21' : '#ffd84a', 'Mulmaru', 'left');
+        });
+        // 설치한 교도관을 누르면 뜨는 작은 판(UP / 팔기)
+        if (sel) {
+          var up = lv ? 110 : 70, sp = lv ? 84 : 35, pd = t >= 4.4 && t < 4.55 ? 1 : 0;
+          h.P(68, 26, 108, 48, '#0b0d0f'); h.P(70, 28, 104, 42, '#eceae2');
+          txt(c, 'Lv.' + (lv + 1), 122, 42, 12, '#1b1d21');
+          h.P(74, 47 + pd, 52, 20, '#0b0d0f'); h.P(76, 49 + pd, 48, 16, '#5d6874'); h.P(76, 49 + pd, 48, 2, '#8794a1');
+          txt(c, 'UP ' + up, 100, 61 + pd, 11, '#ffffff');
+          h.P(130, 47, 42, 20, '#0b0d0f'); h.P(132, 49, 38, 16, '#9b3a2e'); h.P(132, 49, 38, 2, '#c95a4a');
+          txt(c, '+' + sp, 151, 61, 11, '#ffffff');
+        }
+        arrow(c, h, ap[0], ap[1], [0.6, 1.5, 2.1, 3.3, 4.4], t);
+      }
+    });
+  }
+
+  // 3. ▶ 를 누르면 수감자가 나온다. 잡으면 코인, 놓치면 경고등
+  var H3A = [[11.6, 6.5], [19.5, 6.5]], H3B = [[11.6, 3.5], [18.5, 3.5], [18.5, 5.5], [19.5, 5.5]];
+  var H3K = [[0, 150, 120], [0.3, 214, 168], [0.7, 214, 168], [1.2, 240, 200]];
+  function how3(cv, t, k) {
+    var g = guardAt(16, 7), a = inmate('normal'), b = inmate('fast'), proj = [], fx = [], es = [];
+    function pa(tt) { return along(H3A, Math.max(0, tt - 0.6) * 2.0); }
+    var tc = cuffs(g, a, [1.7, 2.2], pa, t, proj, fx), p = pa(Math.min(t, tc));
+    a.x = p.x; a.y = p.y; a.dir = p.dir; a.fr = Math.max(0, Math.min(t, tc) - 0.6) * 14;
+    coinFx(a, t, tc, fx);
+    if (t >= 0.6 && !(a.state === 'caught' && a.t > 1)) es.push(a);
+    var te = 1.0 + 9.9 / 3.0, q = along(H3B, Math.max(0, Math.min(t, te) - 1.0) * 3.0);
+    b.x = q.x; b.y = q.y; b.dir = q.dir; b.fr = Math.max(0, t - 1.0) * 21;
+    if (t >= te) { b.state = 'esc'; b.t = t - te; }
+    if (t >= 1.0 && !(t >= te && b.t > 0.8)) es.push(b);
+    var esc = t >= te, coins = t >= tc ? 336 : 330, ap = kf(H3K, t);
+    GYD.scene(cv, {
+      cx: 12, cy: 2, k: k, t: t, towers: [g], enemies: es, proj: proj, fx: fx, alarm: t >= 0.4 && t < 5,
+      flash: esc ? 0.45 - (t - te) : 0, shake: esc && t - te < 0.35,
+      ui: function (c, h) {
+        // 상단바 무전기 액정: 코인 + 경고등 5개
+        h.P(4, 4, 64, 22, '#0b0d0f'); h.P(6, 6, 60, 18, '#3c4a3a'); h.P(8, 8, 56, 14, '#18241a');
+        h.P(11, 10, 10, 10, '#7a5a10'); h.P(12, 11, 8, 8, '#ffd84a'); h.P(17, 16, 3, 3, '#d9a520');
+        txt(c, String(coins), 25, 20, 13, '#a8f06a', 'DungGeunMo', 'left');
+        h.P(72, 4, 70, 22, '#0b0d0f'); h.P(74, 6, 66, 18, '#3c4a3a'); h.P(76, 8, 62, 14, '#18241a');
+        for (var i = 0; i < 5; i++) {
+          var on = esc && i === 0, lx = 79 + i * 12;
+          if (on) { c.fillStyle = 'rgba(255,59,48,.35)'; c.fillRect(lx - 2, 8, 13, 14); }
+          h.P(lx, 10, 9, 9, '#0b0d0f'); h.P(lx + 1, 11, 7, 7, on ? '#ff3b30' : '#3a1714');
+        }
+        // ▶ 단추(노란 철판 + 경고 사선 테)
+        var pd = t >= 0.3 && t < 0.45 ? 2 : 0, bx = 186, by = 158 + pd;
+        h.P(bx, 160, 64, 28, '#0b0d0f'); h.P(bx, by, 64, 26, '#0b0d0f'); h.P(bx + 2, by + 2, 60, 22, '#f2c230');
+        for (var s = 0; s < 60; s += 8) for (var k = 0; k < 3; k++) { var sx2 = bx + 2 + Math.min(57, s + k); h.P(sx2, by + 2 + k, 3, 1, '#1b1d21'); h.P(sx2, by + 21 + k, 3, 1, '#1b1d21'); }
+        h.P(bx + 5, by + 6, 54, 14, '#f2c230');
+        for (var r = 0; r < 9; r++) h.P(bx + 9, by + 8 + r, 1 + Math.min(r, 8 - r), 1, '#1b1d21');
+        txt(c, D.SLOTS[0], bx + 37, by + 18, 11, '#1b1d21');
+        arrow(c, h, ap[0], ap[1], [0.3], t);
+      }
+    });
+  }
+
+
 
   window.GY = {
     clear: function () {

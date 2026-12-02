@@ -174,8 +174,37 @@
     '수감자': 'Заключённый', '날쌘돌이': 'Шустрый', '덩치': 'Громила', '땅굴꾼': 'Копатель', '변장범': 'Самозванец', '폭동꾼': 'Бунтарь', '탈옥왕': 'Король побега',
     '근무표': 'ГРАФИК', '검거': 'Поймано', '탈옥': 'Сбежало', '30일 근무 완료': '30 дней службы', '교도관24시': 'НАДЗИРАТЕЛЬ 24', '가로로 보기': 'ПОВЕРНУТЬ'
   };
+  // HOW TO PLAY 문장(처음 한 번 + ? 단추). 앞 칸이 한국어 원문
+  var HOWK = ['수감자는 빨간 점선을 따라 도망쳐요', '잡으면 코인, 30일 버티면 엔딩',
+              '장비를 고르고 바닥을 눌러 설치', '폰은 두 번, 설치한 장비를 누르면 UP',
+              '▶ 를 누르면 수감자가 나와요', '놓치면 경고등, 5개면 GAME OVER'];
+  var HOWX = {
+    en: ['Inmates run along the red dotted path', 'Catch them for coins. Survive 30 days to win',
+         'Pick equipment, then tap the floor to place it', 'Phones: tap twice. Tap placed gear to UP',
+         'Press ▶ and the inmates come out', 'Each escape lights a lamp. 5 = GAME OVER'],
+    zh: ['囚犯沿着红色虚线逃跑', '抓住得金币，坚持30天就通关',
+         '选好装备，点地面放置', '手机点两下，点已放的装备可以UP',
+         '按 ▶ 囚犯就会出来', '漏掉就亮一盏灯，5盏全亮GAME OVER'],
+    ja: ['囚人は赤い点線にそって逃げます', '捕まえるとコイン。30日耐えればクリア',
+         '装備を選んで床をタップで設置', 'スマホは2回タップ。置いた装備をタップでUP',
+         '▶ を押すと囚人が出てきます', '逃げられるとランプ点灯。5つでGAME OVER'],
+    pt: ['Os detentos fogem pela linha vermelha', 'Pegue-os e ganhe moedas. Aguente 30 dias',
+         'Escolha um equipamento e toque no chão', 'No celular, toque 2 vezes. Toque no equipamento para UP',
+         'Aperte ▶ e os detentos saem', 'Cada fuga acende uma luz. 5 = GAME OVER'],
+    ru: ['Заключённые бегут по красному пунктиру', 'Ловите их за монеты. Продержитесь 30 дней',
+         'Выберите снаряжение и нажмите на пол', 'На телефоне нажмите дважды. Нажмите на снаряжение для UP',
+         'Нажмите ▶, и заключённые выйдут', 'Каждый побег зажигает лампу. 5 = GAME OVER']
+  };
+  // 창 맨 위 소개 한 줄(HOWK 맨 끝 칸)
+  HOWK.push('전략 디펜스게임입니다. 교도관과 장비를 어디에 놓느냐에 따라 결과가 달라져요. 배치하고 ▶를 눌러 결과를 본 뒤, 다음 전략을 세워 끝까지 막아 내세요.');
+  HOWX.en.push('A strategy defense game. Where you put guards and gear decides the outcome. Place them, press ▶ to see what happens, then plan your next move and hold the line to the end.');
+  HOWX.zh.push('这是一款策略防守游戏。狱警和装备放在哪里，结果就不一样。布置好后按 ▶ 看结果，再想好下一步战略，一直守到最后。');
+  HOWX.ja.push('戦略ディフェンスゲームです。刑務官と装備をどこに置くかで結果が変わります。配置して ▶ を押し、結果を見たら次の作戦を立てて最後まで守り抜きましょう。');
+  HOWX.pt.push('Um jogo de defesa estratégica. Onde você coloca guardas e equipamentos muda o resultado. Posicione, aperte ▶ para ver o que acontece e planeje a próxima jogada até o fim.');
+  HOWX.ru.push('Стратегическая игра в защиту. Исход решает, где стоят охранники и снаряжение. Расставьте их, нажмите ▶, посмотрите результат и продумайте следующий ход до самого конца.');
+  [['en', EN], ['zh', ZH], ['ja', JA], ['pt', PT], ['ru', RU]].forEach(function (p) { HOWK.forEach(function (k, i) { p[1][k] = HOWX[p[0]][i]; }); });
   var XL = { ja: JA, pt: PT, ru: RU };
   function L(s) { return window.GY_LANG === 'en' ? (EN[s] || s) : window.GY_LANG === 'zh' ? (ZH[s] || s) : XL[window.GY_LANG] ? (XL[window.GY_LANG][s] || EN[s] || s) : s; }
 
-  window.GY_DATA = { LIVES: LIVES, L: L, LATE: LATE, ZONEHP: ZONEHP, kingMul: kingMul, KZ: KZ, KSMOKE: KSMOKE, MAPS: MAPS, TOWERS: TOWERS, TORDER: TORDER, ENEMIES: ENEMIES, FIRST: FIRST, SLOTS: SLOTS, waves: waves, hpMul: hpMul, RANKS: RANKS, DAYS: 30 };
+  window.GY_DATA = { LIVES: LIVES, L: L, HOWK: HOWK,LATE: LATE, ZONEHP: ZONEHP, kingMul: kingMul, KZ: KZ, KSMOKE: KSMOKE, MAPS: MAPS, TOWERS: TOWERS, TORDER: TORDER, ENEMIES: ENEMIES, FIRST: FIRST, SLOTS: SLOTS, waves: waves, hpMul: hpMul, RANKS: RANKS, DAYS: 30 };
 })();

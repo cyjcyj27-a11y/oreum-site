@@ -239,5 +239,52 @@
     else { var fake = { type: type, x: 0, y: 0, lv: 0, hp: 3, ang: 0.6, act: 0, dir: 0 }; c.setTransform(canvas.width / 34, 0, 0, canvas.width / 34, 0, 0); c.translate(1, 1); drawTower(fake); }
     ctx = save; cv = sv;
   }
-  window.GYD = { init: init, resize: resize, frame: frame, toCell: toCell, icon: icon, ready: function () { return ready; }, LW: LW, LH: LH };
+  // HOW TO PLAY 그림: 지도 한 조각에 장비·수감자·탄·효과를 실제 그리기 함수로 그린다(게임 상태 G 는 건드리지 않음)
+  // S = { zone, cx, cy (왼쪽 위 칸), k (배율), t, towers[], enemies[], proj[], fx[], path[[x,y]..], hover{x,y,ok}, sel(장비), alarm, flash, ui(c) }
+  var baked = {};
+  function scene(canvas, S) {
+    if (!ready) return false;
+    var c = canvas.getContext('2d'), save = ctx, gt = G.t, k = S.k || 1;
+    ctx = c; G.t = S.t;
+    try {
+      c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = false;
+      c.fillStyle = '#16181c'; c.fillRect(0, 0, canvas.width, canvas.height);
+      var z = S.zone || 0, m = baked[z] || (baked[z] = M.bake(z));
+      var sx = S.shake ? Math.round((Math.random() - 0.5) * 4) : 0, sy = S.shake ? Math.round((Math.random() - 0.5) * 4) : 0;
+      c.setTransform(k, 0, 0, k, (sx - S.cx * T) * k, (sy - S.cy * T) * k); c.imageSmoothingEnabled = false;
+      c.drawImage(m.cv, 0, 0);
+      m.exits.forEach(function (e) { var on = S.alarm && ((S.t * 3) | 0) % 2; P(e[0] * T + 12, e[1] * T + 2, 8, 5, on ? '#ff3b30' : '#7a2620'); });
+      if (S.path) {
+        // 게임의 발자국 점과 같은 색, 작은 그림에서도 보이게 칸 가운데·사이마다 조금 크게
+        for (var i = 1; i < S.path.length; i++) {
+          var a = S.path[i - 1], b = S.path[i];
+          for (var h2 = 0; h2 < 2; h2++) {
+            var u2 = h2 ? 0.5 : 1, px2 = (a[0] + (b[0] - a[0]) * u2) * T + T / 2, py2 = (a[1] + (b[1] - a[1]) * u2) * T + T / 2;
+            var n2 = (i - 1) * 2 + (h2 ? 0 : 1) - Math.floor(S.t * 8);
+            ctx.globalAlpha = ((n2 % 5) + 5) % 5 === 0 ? 1 : 0.55;
+            P(Math.round(px2 - 3), Math.round(py2 - 2), 6, 5, '#7a1c12'); P(Math.round(px2 - 2), Math.round(py2 - 1), 4, 3, '#ff5a3c');
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (S.sel && D.TOWERS[S.sel.type].r) ring(S.sel.x * T + T / 2, S.sel.y * T + T / 2, (D.TOWERS[S.sel.type].r + GYL.LVR[S.sel.lv]) * T, 'rgba(255,255,255,.85)');
+      var list = [];
+      (S.towers || []).forEach(function (tw) { list.push({ y: tw.y + 0.9, d: 0, o: tw }); });
+      (S.enemies || []).forEach(function (e) { list.push({ y: e.y + 0.4, d: 1, o: e }); });
+      list.sort(function (p, q) { return p.y - q.y; });
+      list.forEach(function (it) { if (it.d === 0) drawTower(it.o); else drawEnemy(it.o); });
+      (S.proj || []).forEach(drawProj);
+      (S.fx || []).forEach(drawFx);
+      if (S.hover) {
+        var hx = S.hover.x * T, hy = S.hover.y * T, okc = S.hover.ok ? '#8ef08e' : '#ff5a4a';
+        ctx.fillStyle = S.hover.ok ? 'rgba(120,230,120,.28)' : 'rgba(255,60,50,.3)'; ctx.fillRect(hx, hy, T, T);
+        P(hx, hy, T, 2, okc); P(hx, hy + T - 2, T, 2, okc); P(hx, hy, 2, T, okc); P(hx + T - 2, hy, 2, T, okc);
+      }
+      if (S.flash > 0) { ctx.fillStyle = 'rgba(255,40,30,' + Math.min(0.35, S.flash) + ')'; ctx.fillRect(S.cx * T, S.cy * T, canvas.width / k, canvas.height / k); }
+      c.setTransform(k, 0, 0, k, 0, 0);
+      if (S.ui) S.ui(c, { P: P, ring: ring });
+    } finally { ctx = save; G.t = gt; }
+    return true;
+  }
+  window.GYD = { init: init, resize: resize, frame: frame, toCell: toCell, icon: icon, scene: scene, ready: function () { return ready; }, LW: LW, LH: LH };
 })();

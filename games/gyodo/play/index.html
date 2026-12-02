@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>교도관24시</title>
 <style>
-@font-face{font-family:Mulmaru;src:url(fonts/mulmaru-sub.woff2) format('woff2');font-display:swap}
-@font-face{font-family:DungGeunMo;src:url(fonts/dgm.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Mulmaru;src:url(fonts/mulmaru-sub.woff2?v=3) format('woff2');font-display:swap}
+@font-face{font-family:DungGeunMo;src:url(fonts/dgm.woff2?v=3) format('woff2');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#16181c;color:#eef0f2;font-family:DungGeunMo,monospace;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app{position:fixed;inset:0}
@@ -145,6 +145,35 @@ html.h360 .endcv{width:140px;height:91px}
 
 html.w760 .stat.rk{display:none}
 html.w620 .stat .k{display:none}
+/* HOW TO PLAY: 근무일지 종이 한 장에 세 칸(처음 한 번 + ? 단추) */
+#how{background:rgba(10,12,16,.55)}
+#how .clip{width:min(1080px,calc(94 * var(--vw,1vw)));max-width:none}
+#how .paper{padding:10px 14px 12px}
+#how .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#how .hd h2{flex:1;margin:0;text-align:left;min-width:0;white-space:nowrap}
+#how .hd .btn{font-size:20px;padding:6px 26px;flex-shrink:0}
+#how .lead{margin:0 0 12px;font-size:16px;line-height:24px;text-align:center;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+#how .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#how .step{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+#how .step canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;border:3px solid #0b0d0f;box-shadow:0 3px 0 #0b0d0f;background:#16181c}
+#how .step p{margin:0;font-size:16px;line-height:24px;word-break:keep-all;overflow-wrap:break-word;max-width:100%;text-wrap:balance}
+#how .step p b{font-family:Mulmaru,monospace;font-weight:normal;color:#c9302a;margin-right:6px}
+#how .pl{font-family:Mulmaru,monospace}
+html[lang=ja] #how .step p,html[lang=zh-CN] #how .step p,html[lang=ja] #how .lead,html[lang=zh-CN] #how .lead{word-break:auto-phrase!important;line-break:strict}
+#bHow{font-size:21px}
+html.h480 #how{justify-content:flex-start;padding-top:36px}
+html.h480 #how .clip{padding:12px 8px 6px;width:calc(96 * var(--vw,1vw))}
+html.h480 #how .clip::before{top:-11px;height:20px}
+html.h480 #how .paper{padding:4px 8px 6px}
+html.h480 #how .hd{margin-bottom:4px}
+html.h480 #how .hd h2{font-size:calc(5.6 * var(--vh,1vh))}
+html.h480 #how .hd .btn{font-size:calc(4.8 * var(--vh,1vh));padding:calc(0.6 * var(--vh,1vh)) calc(6 * var(--vh,1vh))}
+html.h480 #how .steps{gap:8px}
+html.h480 #how .step{gap:4px}
+html.h480 #how .step canvas{width:min(100%,calc(44 * var(--vh,1vh)));border-width:2px}
+html.h480 #how .step p{font-size:calc(3.6 * var(--vh,1vh));line-height:1.25}
+html.h480 #how .lead{font-size:calc(3.4 * var(--vh,1vh));line-height:1.25;margin-bottom:calc(1.6 * var(--vh,1vh))}
+html.h480 #bHow{font-size:18px}
 </style>
 </head>
 <body>
@@ -156,6 +185,7 @@ html.w620 .stat .k{display:none}
     <div class="stat warn"><span class="lamp" id="l0"></span><span class="lamp" id="l1"></span><span class="lamp" id="l2"></span><span class="lamp" id="l3"></span><span class="lamp" id="l4"></span></div>
     <div class="stat rk"><b id="sRank">교도</b></div>
     <div class="spacer"></div>
+    <button class="tog" id="bHow" aria-label="HOW TO PLAY">?</button>
     <button class="tog" id="bPause" aria-label="일시정지">&#10074;&#10074;</button>
     <button class="tog" id="bSpd" aria-label="배속">x2</button>
     <button class="tog" id="bBgm" aria-label="음악"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.5l11-2.5v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="6.3" cy="17.8" rx="3.4" ry="2.7" fill="#fff"/><ellipse cx="17.3" cy="15.3" rx="3.4" ry="2.7" fill="#fff"/></svg></button>
@@ -176,6 +206,11 @@ html.w620 .stat .k{display:none}
   <div class="ov" id="intro"><div class="clip"><div class="paper"><h2 id="iDay">DAY 1</h2><div class="big" id="iZone"></div><div id="iNew"></div><div class="btns"><button class="btn main" id="iGo">START</button></div></div></div></div>
   <div class="ov" id="result"><div class="clip"><div class="paper"><h2 id="rTitle">DAY CLEAR</h2><div class="stars" id="rStars"></div><div class="big" id="rInfo"></div><div class="btns" id="rBtns"></div></div></div></div>
   <div class="ov" id="pause"><div class="clip"><div class="paper"><h2>PAUSE</h2><div class="btns"><button class="btn main" id="pGo">&#9654;</button><button class="btn" id="pRetry">RETRY</button><button class="btn" id="pHome">HOME</button></div></div></div></div>
+  <div class="ov" id="how"><div class="clip"><div class="paper"><div class="hd"><h2>HOW TO PLAY</h2><button class="btn main" id="hOk">OK</button></div><p class="lead"></p><div class="steps">
+    <div class="step"><canvas width="512" height="384"></canvas><p></p></div>
+    <div class="step"><canvas width="512" height="384"></canvas><p></p></div>
+    <div class="step"><canvas width="512" height="384"></canvas><p></p></div>
+  </div></div></div></div>
   <div id="rotate"><div style="font-family:Mulmaru,monospace;font-size:28px;color:#f2c230">교도관24시</div><button class="btn main" id="rotBtn">가로로 보기</button></div>
 </div>
 <script>/* 화면 크기 클래스·단위: 진짜 가로와 OL 억지 가로(innerWidth/Height 를 돌려 줌) 모두 같은 규칙으로 */
@@ -183,13 +218,13 @@ html.w620 .stat .k{display:none}
 <script src="assets/game-home.js?v=3" data-top="6" data-left="6" data-fullscreen="1"></script>
 <script src="assets/landscape.js"></script>
 <script src="js/atlas.js?v=1"></script>
-<script src="js/data.js?v=7"></script>
+<script src="js/data.js?v=9"></script>
 <script src="js/map.js?v=2"></script>
 <script src="js/sfx.js?v=2"></script>
 <script src="js/audio.js?v=1"></script>
 <script src="js/logic.js?v=3"></script>
-<script src="js/draw.js?v=4"></script>
-<script src="js/ui.js?v=6"></script>
+<script src="js/draw.js?v=5"></script>
+<script src="js/ui.js?v=8"></script>
 <script src="/assets/touchlock.js?v=1"></script>
 <script src="/assets/visit.js?v=21" defer></script>
 <script src="/assets/game-events.js?v=4" defer></script>
