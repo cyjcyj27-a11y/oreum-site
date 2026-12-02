@@ -143,16 +143,30 @@
 
   const SKIN = '#f3c9a3', SKIN2 = '#e9b78e', SKINO = '#dcab86', HAIR = '#2a2228';
   function face(m, c, o) {
-    // 눈·눈썹·코·입(머리 좌표, 앞 +z)
-    const r = o.r, ey = o.ey || 0.012, ex = o.ex || r * 0.36;
+    // 눈·눈썹·코·입(머리 좌표, 앞 +z). 얼굴 앞면 깊이를 계산해 입·코가 살 속에 묻히지 않게 한다
+    const r = o.r, ey = o.ey || 0.012, ex = o.ex || r * 0.36, hy = o.hy || 1.08, hz = o.hz || 1.04;
+    const surf = (x, y) => r * hz * Math.sqrt(Math.max(0.02, 1 - (x / r) * (x / r) - (y / (r * hy)) * (y / (r * hy))));
     if (o.closed) [-1, 1].forEach((s) => m.geo(new THREE.TorusGeometry(r * 0.12, r * 0.025, 4, 10, Math.PI), '#2a1f22', TOON.M(s * ex, ey, r * 0.93, 0, 0, Math.PI), true, 0));
-    else [-1, 1].forEach((s) => { m.sph(v(s * ex, ey, r * 0.9), r * 0.13, r * 0.18, r * 0.07, '#1d1418', { head: true, prim: false, j: 0 }); m.sph(v(s * ex + r * 0.04, ey + r * 0.06, r * 0.95), r * 0.04, r * 0.04, r * 0.02, '#ffffff', { head: true, prim: false, j: 0 }); });
+    else [-1, 1].forEach((s) => {
+      // 흰자 → 검은 눈동자 → 반짝점. 흰자는 얼굴 표면에 얹어 다 보이게
+      const ez = surf(s * ex, ey) - r * 0.035;
+      m.sph(v(s * ex, ey, ez), r * 0.15, r * 0.19, r * 0.07, '#fbf7f2', { head: true, prim: false, j: 0 });
+      m.sph(v(s * ex, ey - r * 0.01, ez + r * 0.045), r * 0.1, r * 0.135, r * 0.05, '#1d1418', { head: true, prim: false, j: 0 });
+      m.sph(v(s * ex + r * 0.035, ey + r * 0.045, ez + r * 0.085), r * 0.033, r * 0.033, r * 0.018, '#ffffff', { head: true, prim: false, j: 0 });
+    });
     if (o.brow) [-1, 1].forEach((s) => m.geo(new THREE.BoxGeometry(r * 0.3, r * 0.06, r * 0.05), o.brow, TOON.M(s * ex, ey + r * 0.27, r * 0.88, 0, 0, s * (o.browT || 0.12)), true, 0));
-    m.sph(v(0, ey - r * 0.2, r * 0.98), r * 0.11, r * 0.1, r * 0.1, o.nose || SKIN2, { head: true, prim: false });
-    if (o.mouth !== false) m.geo(new THREE.BoxGeometry(r * (o.mw || 0.3), r * 0.05, r * 0.04), o.mouth || '#7a2e34', TOON.M(0, ey - r * 0.44, r * 0.9), true, 0);
-    if (o.cheek) [-1, 1].forEach((s) => m.sph(v(s * r * 0.55, ey - r * 0.25, r * 0.78), r * 0.15, r * 0.09, r * 0.05, o.cheek, { head: true, prim: false, j: 0 }));
-    if (o.ears !== false) [-1, 1].forEach((s) => m.sph(v(s * r * 0.98, 0, 0), r * 0.18, r * 0.26, r * 0.12, SKIN, { head: true, skin: true }));
+    // 턱: 얼굴 아래쪽을 살짝 내밀어 공이 아닌 얼굴로
+    if (o.jaw !== false) m.sph(v(0, ey - r * 0.56, r * 0.3), r * 0.7, r * 0.42, r * 0.62, o.skin || SKIN, { head: true, prim: false, j: 0.02 });
+    const ny = ey - r * 0.2; m.sph(v(0, ny, surf(0, ny) - r * 0.03), r * 0.1, r * 0.09, r * 0.1, o.nose || SKIN2, { head: true, prim: false });
+    if (o.mouth !== false) {
+      // 웃는 입: 아래로 휜 반원 선, 표면 바로 위
+      const my = ey - r * 0.43, mr = r * (o.mw || 0.3) * 0.5, mz = Math.max(surf(0, my), o.jaw === false ? 0 : r * 0.3 + r * 0.62 * Math.sqrt(Math.max(0, 1 - Math.pow((my - (ey - r * 0.56)) / (r * 0.42), 2)))) + r * 0.005;
+      m.geo(new THREE.TorusGeometry(mr, r * 0.02, 5, 12, Math.PI), o.mouth || '#7a2e34', TOON.M(0, my + mr * 0.4, mz, -0.25, 0, Math.PI, 1, 0.7, 1), true, 0);
+    }
+    if (o.cheek) [-1, 1].forEach((s) => { const cx = s * r * 0.55, cy = ey - r * 0.25; m.sph(v(cx, cy, surf(cx, cy) - r * 0.02), r * 0.15, r * 0.09, r * 0.05, o.cheek, { head: true, prim: false, j: 0 }); });
+    if (o.ears !== false) [-1, 1].forEach((s) => m.sph(v(s * r * 0.98, 0, 0), r * 0.18, r * 0.26, r * 0.12, o.skin || SKIN, { head: true, skin: true }));
   }
+
 
   // 남고딩: 의자에 앉아 게임. 검은 반팔·회색 반바지·헤드셋·삼선 슬리퍼
   function buildTeen(c) {
@@ -175,7 +189,7 @@
     m.sph(v(0, r * 0.3, -r * 0.14), r * 1.07, r * 0.86, r * 1.03, HAIR, { head: true, prim: false }); m.sph(v(0, -r * 0.05, -r * 0.3), r * 0.98, r * 0.8, r * 0.82, HAIR, { head: true, prim: false });
     for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; m.geo(new THREE.ConeGeometry(0.03, 0.08, 5), HAIR, TOON.M(Math.cos(a) * 0.07, r * 0.95, Math.sin(a) * 0.07 - 0.02, Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6), true, 0.05); }
     m.sph(v(0, r * 0.62, r * 0.62), r * 0.75, r * 0.22, r * 0.35, HAIR, { head: true, prim: false });
-    face(m, c, { r, brow: HAIR, browT: -0.18, ears: false, mouth: '#6a2a30', mw: 0.22 });
+    face(m, c, { r, hy: 1.08, hz: 1.05, brow: HAIR, browT: -0.18, ears: false, mouth: '#6a2a30', mw: 0.22 });
     // 헤드셋
     m.geo(new THREE.TorusGeometry(r * 1.12, 0.012, 6, 20, Math.PI), '#1a1a20', TOON.M(0, 0.0, -0.01, 0, 0, 0), true, 0);
     [-1, 1].forEach((s) => { m.geo(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 14), '#1a1a20', TOON.M(s * r * 1.08, 0, 0, 0, 0, Math.PI / 2), true, 0); m.geo(new THREE.TorusGeometry(0.045, 0.006, 4, 14), '#4dff9a', TOON.M(s * r * 1.3, 0, 0, 0, Math.PI / 2, 0), true, 0); });
@@ -222,7 +236,7 @@
     // 뽀글 파마
     const HC = '#3d2a24';
     for (let iy = 0; iy < 5; iy++) for (let ia = 0; ia < 12; ia++) { const b = -0.55 + iy * 0.42, a = (ia / 12) * Math.PI * 2 + iy * 0.3; const x = Math.cos(a) * Math.cos(b), y = Math.sin(b), z = Math.sin(a) * Math.cos(b); if (z > 0.35 && y < 0.62) continue; if (iy === 4 && ia % 3) continue; m.sph(v(x * r * 0.96, y * r * 0.98 + 0.012, z * r * 0.95 - 0.008), 0.03, 0.03, 0.03, HC, { head: true, prim: false, j: 0.12 }); }
-    face(m, c, { r, brow: HC, mouth: '#c2304a', cheek: '#f5a0a8', mw: 0.26 });
+    face(m, c, { r, hy: 1.1, hz: 1.02, brow: HC, mouth: '#c2304a', cheek: '#f5a0a8', mw: 0.26 });
     m.finish();
     c.arms.push(new Arm(c, { name: 'L', S: v(0.17, 1.28, 0.015), L1: 0.25, L2: 0.23, r1: 0.054, r2: 0.048, hr: 0.054, c1: SKIN, c2: SKIN, skin1: true, skin2: true, sleeve: 0.5, sc: '#e98aa2', rest: v(0.13, 0.96, 0.42), pole: v(1, -0.5, -0.6) }));
     c.arms.push(new Arm(c, { name: 'R', S: v(-0.17, 1.28, 0.015), L1: 0.25, L2: 0.23, r1: 0.054, r2: 0.048, hr: 0.054, c1: SKIN, c2: SKIN, skin1: true, skin2: true, sleeve: 0.5, sc: '#e98aa2', rest: v(-0.1, 0.98, 0.45), pole: v(-1, -0.5, -0.6) }));
@@ -261,7 +275,7 @@
     m.sph(v(0, 0, 0), r, r * 1.05, r * 1.05, SKIN, { head: true, skin: true, pr: r, sfn: (n) => n.z > -0.2 });
     m.sph(v(0, r * 0.2, -r * 0.35), r * 1.02, r * 0.75, r * 0.8, '#2b2420', { head: true, prim: false });
     [-1, 1].forEach((s) => m.geo(new THREE.BoxGeometry(0.004, 0.09, 0.004), '#2b2420', TOON.M(s * 0.03, r * 0.95, r * 0.2, 0.9, 0, s * 0.4), true, 0));
-    face(m, c, { r, brow: '#2b2420', browT: 0.1, mouth: '#7a2e34', mw: 0.35 });
+    face(m, c, { r, hy: 1.05, hz: 1.05, brow: '#2b2420', browT: 0.1, mouth: '#7a2e34', mw: 0.24 });
     m.finish();
     // 팔 A(TV 쪽): 리모컨을 배 위에, 팔 B: 머리 밑
     c.arms.push(new Arm(c, { name: 'A', S: v(-0.36, 0.22, 0.2), L1: 0.29, L2: 0.27, r1: 0.06, r2: 0.053, hr: 0.058, c1: SKIN, c2: SKIN, skin1: true, skin2: true, rest: v(0.02, 0.36, 0.12), pole: v(0.2, 0.3, 1) }));
@@ -297,7 +311,7 @@
     // 옆·뒤 흰 머리: 귀 위 옆머리 두 뭉치 + 뒤통수 아래 한 줄(정수리는 반짝 대머리)
     [-1, 1].forEach((sd) => m.sph(v(sd * r * 0.9, -r * 0.05, -r * 0.12), r * 0.2, r * 0.32, r * 0.42, '#f4f2ea', { head: true, prim: false, j: 0.05, rz: sd * 0.25 }));
     m.sph(v(0, -r * 0.28, -r * 0.8), r * 0.72, r * 0.26, r * 0.3, '#f4f2ea', { head: true, prim: false, j: 0.05, rx: 0.5 });
-    face(m, c, { r, brow: '#f4f2ea', browT: 0.25, mouth: false, nose: '#d39c78' });
+    face(m, c, { r, hy: 1.08, hz: 1.02, skin: SKINO, brow: '#f4f2ea', browT: 0.25, mouth: false, nose: '#d39c78' });
     m.sph(v(0, -r * 0.4, r * 0.86), r * 0.4, r * 0.13, r * 0.14, '#f4f2ea', { head: true, prim: false, j: 0 });
     [-1, 1].forEach((s) => m.geo(new THREE.TorusGeometry(r * 0.2, 0.004, 4, 16), '#2a2420', TOON.M(s * r * 0.36, 0.012, r * 1.0), true, 0));
     m.geo(new THREE.BoxGeometry(r * 0.25, 0.004, 0.004), '#2a2420', TOON.M(0, 0.016, r * 1.0), true, 0);
@@ -352,7 +366,7 @@
     c.head.position.set(0, 0.1, -0.2); c.head.rotation.x = -Math.PI / 2; c.headC = v(0, 0, 0); const r = 0.1;
     m.sph(v(0, 0, 0), r, r * 1.05, r, SKIN, { head: true, skin: true, pr: r });
     m.geo(new THREE.ConeGeometry(0.012, 0.05, 5), '#6a4a3a', TOON.M(0, r * 0.4, r * 0.85, 1.2, 0, 0), true, 0);
-    face(m, c, { r, closed: true, mouth: false, cheek: '#f7a0a8', ey: 0.0 });
+    face(m, c, { r, hy: 1.05, hz: 1.0, jaw: false, closed: true, mouth: false, cheek: '#f7a0a8', ey: 0.0 });
     m.geo(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 12), '#7ec8f2', TOON.M(0, -r * 0.45, r * 0.98, Math.PI / 2, 0, 0), true, 0);
     m.geo(new THREE.TorusGeometry(0.014, 0.004, 4, 10), '#ffffff', TOON.M(0, -r * 0.45, r * 1.05), true, 0);
     m.finish();
