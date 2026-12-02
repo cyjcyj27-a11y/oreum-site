@@ -289,5 +289,7 @@
     else spr(def.spr, f, (m[2] + 4) / 2, m[3] + 2);
     ctx = save;
   }
-  window.L1D = { init: init, resize: resize, frame: frame, toCell: toCell, icon: icon, face: face, ready: function () { return ready; }, LW: LW, LH: LH, spr: spr };
+  // 다른 캔버스(설명 창 그림)에 같은 그리기 함수로 그릴 때: 잠깐 ctx 를 바꿔 끼운다
+  function on(c, fn) { var s = ctx; ctx = c; try { fn(); } finally { ctx = s; } }
+  window.L1D = { init: init, resize: resize, frame: frame, toCell: toCell, icon: icon, face: face, ready: function () { return ready; }, LW: LW, LH: LH, spr: spr, on: on, P: P, ring: ring, shadow: shadow, fx: drawFx, proj: drawProj };
 })();
