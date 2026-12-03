@@ -12,7 +12,7 @@
   'use strict';
 
   var MAX = 200;        // 댓글 글자수
-  var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var EN = (document.documentElement.lang || 'ko').toLowerCase().indexOf('ko') !== 0;   // 한국어판이 아니면 영어 문구
 
   var T = EN ? {
     open:    'Comments',
@@ -59,6 +59,43 @@
     close:   '닫기',
     justNow: '방금', mAgo: '분 전', hAgo: '시간 전'
   };
+
+  /* 중국어·일본어·포르투갈어·러시아어 게시판은 영어 문구 위에 자기 말을 덮어씁니다 */
+  var MORE = {
+    zh: {
+      open: '评论', ph: '留下评论（最多 ' + MAX + ' 字）', pw: '密码', send: '发布', sending: '正在发布…',
+      loading: '加载中…', empty: '还没有评论。来写第一条吧。', notReady: '评论功能还在准备中。',
+      failed: '无法加载评论。', anon: '匿名', del: '删除', askPw: '请输入发表时设置的密码',
+      noDel: '删除失败', badPw: '密码不正确', needBody: '请先写点内容', tooLong: '最多 ' + MAX + ' 字',
+      badDigits: '请输入密码（2–8 个字符），删除评论时需要用到', failPost: '发布失败，请稍后再试。',
+      close: '关闭', justNow: '刚刚', mAgo: '分钟前', hAgo: '小时前'
+    },
+    ja: {
+      open: 'コメント', ph: 'コメントを書く（' + MAX + '文字まで）', pw: 'パスワード', send: '投稿', sending: '投稿中…',
+      loading: '読み込み中…', empty: 'まだコメントがありません。最初のコメントをどうぞ。', notReady: 'コメント機能は準備中です。',
+      failed: 'コメントを読み込めませんでした。', anon: '匿名', del: '削除', askPw: '投稿したときのパスワードを入れてください',
+      noDel: '削除できませんでした', badPw: 'パスワードが違います', needBody: 'まずコメントを書いてください', tooLong: MAX + '文字までです',
+      badDigits: '削除するときに使うパスワード（2〜8文字）を入れてください', failPost: '投稿できませんでした。少したってからもう一度お試しください。',
+      close: '閉じる', justNow: 'たった今', mAgo: '分前', hAgo: '時間前'
+    },
+    pt: {
+      open: 'Comentários', ph: 'Deixe um comentário (até ' + MAX + ' caracteres)', pw: 'Senha', send: 'Publicar', sending: 'Publicando…',
+      loading: 'Carregando…', empty: 'Ainda não há comentários. Seja o primeiro.', notReady: 'Os comentários ainda não estão prontos.',
+      failed: 'Não foi possível carregar os comentários.', anon: 'Anônimo', del: 'apagar', askPw: 'Digite a senha que você usou ao publicar',
+      noDel: 'Não foi possível apagar', badPw: 'Senha incorreta', needBody: 'Escreva algo primeiro', tooLong: 'No máximo ' + MAX + ' caracteres',
+      badDigits: 'Digite uma senha (2 a 8 caracteres), você vai precisar dela para apagar o comentário', failPost: 'Não foi possível publicar. Tente de novo daqui a pouco.',
+      close: 'Fechar', justNow: 'agora mesmo', mAgo: ' min atrás', hAgo: ' h atrás'
+    },
+    ru: {
+      open: 'Комментарии', ph: 'Оставьте комментарий (до ' + MAX + ' символов)', pw: 'Пароль', send: 'Отправить', sending: 'Отправляем…',
+      loading: 'Загрузка…', empty: 'Комментариев пока нет. Будьте первым.', notReady: 'Комментарии пока не готовы.',
+      failed: 'Не удалось загрузить комментарии.', anon: 'Аноним', del: 'удалить', askPw: 'Введите пароль, который указали при отправке',
+      noDel: 'Не удалось удалить', badPw: 'Пароль не подходит', needBody: 'Сначала напишите что-нибудь', tooLong: 'Не больше ' + MAX + ' символов',
+      badDigits: 'Введите пароль (2–8 символов), он понадобится, чтобы удалить комментарий', failPost: 'Не удалось отправить. Попробуйте ещё раз чуть позже.',
+      close: 'Закрыть', justNow: 'только что', mAgo: ' мин назад', hAgo: ' ч назад'
+    }
+  }[(document.documentElement.lang || '').toLowerCase().slice(0, 2)];
+  if (MORE) for (var k in MORE) T[k] = MORE[k];
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {

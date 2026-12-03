@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コミュニティ — Oreum Games</title>
+<meta name="description" content="ゲームのスクリーンショットやひとことを投稿できます。登録不要、画像1枚と短い文だけでOK。">
+<link rel="canonical" href="https://oreumgames.com/ja/board/">
+<link rel="alternate" hreflang="ko" href="https://oreumgames.com/board/">
+<link rel="alternate" hreflang="en" href="https://oreumgames.com/en/board/">
+<link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/board/">
+<link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/board/">
+<link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/board/">
+<link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/board/">
+<link rel="alternate" hreflang="x-default" href="https://oreumgames.com/board/">
+<meta name="theme-color" content="#f8f5ec">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oreum Games">
+<meta property="og:title" content="コミュニティ — Oreum Games">
+<meta property="og:description" content="ゲームのスクリーンショットを投稿しよう。登録不要。">
+<meta property="og:url" content="https://oreumgames.com/ja/board/">
+<meta property="og:image" content="https://oreumgames.com/assets/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+
+<link rel="stylesheet" href="/style.css?v=54">
+<style>.iptag,.cmt-top .iptag{color:#8a8a80;font-size:.86em;font-weight:400;margin-left:3px}</style>
+<link rel="stylesheet" href="/assets/langpick.css?v=1">
+<script src="/assets/langpick.js?v=1" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/">
+      <img src="/assets/logo-full.webp?v=1" alt="Oreum Games" width="78" height="74">
+    </a>
+    <div class="brand-copy">
+      <p class="brandname">Oreum Games</p>
+      <p class="factory">INDIE GAME FACTORY</p>
+    </div>
+    <ul class="values">
+      <li><span>インストール不要</span> リンクを開けばすぐ遊べる</li>
+      <li><span>登録不要</span> 記録はブラウザに保存</li>
+    </ul>
+    <nav class="nav" aria-label="メインメニュー">
+      <a class="navsearch" href="/ja/">SEARCH</a>
+      <a href="/ja/">GAMES</a>
+      <a href="/en/apps/">APPS</a>
+      <a href="/en/news/">NEWS</a>
+      <a href="/ja/board/">COMMUNITY</a>
+      <div class="langpick">
+        <button type="button" class="langbtn" aria-label="言語を選ぶ Language" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="langmenu" hidden>
+          <a href="/board/" lang="ko" hreflang="ko">한국어</a>
+          <a href="/en/board/" lang="en" hreflang="en">English</a>
+          <a href="/zh/board/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+          <a href="/ja/board/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+          <a href="/pt/board/" lang="pt-BR" hreflang="pt-BR">Português</a>
+          <a href="/ru/board/" lang="ru" hreflang="ru">Русский</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc board">
+  <div class="wrap">
+    <a class="back" href="/ja/">← ホームに戻る</a>
+    <h1>コミュニティ</h1>
+    <p class="date">投稿する</p>
+
+    <!-- 게시판 연결이 막혔을 때 보이는 안내 -->
+    <div id="setupNote" class="warn" style="display:none">
+      <b>掲示板を読み込めませんでした。</b><br>
+      広告ブロッカーや、会社・学校のネットワークが接続を止めている可能性があります。ブロッカーを一時的にオフにするか、別のネットワークでこのページを開いてください。
+    </div>
+
+    <!-- ── 글쓰기 ── -->
+    <form id="writeBox" class="writebox">
+      <textarea id="body" maxlength="200" rows="3"
+        placeholder="ひとこと（200文字まで）"></textarea>
+      <label class="pickfile" for="photo">
+        <span id="pickLabel">📷 画像を添付</span>
+        <input type="file" id="photo" accept="image/*">
+      </label>
+      <div id="preview" class="preview" hidden>
+        <img id="previewImg" alt="選んだ画像のプレビュー">
+        <button type="button" id="removePhoto" class="rm">画像を削除</button>
+      </div>
+      <div class="row">
+        <input type="text" id="nick" maxlength="12" placeholder="Lulu">
+        <input type="password" id="pw" maxlength="8" autocomplete="off" placeholder="パスワード">
+        <span class="count"><b id="count">0</b>/200</span>
+      </div>
+      <p class="tip">
+        パスワード（2〜8文字）を入れると、あとで自分の投稿を削除できます。忘れると削除できません。<br>
+        広告は削除します。<br>
+        匿名掲示板が原則ですが、ほかの利用者と最低限見分けられるよう、IPアドレスの先頭部分と投稿時刻が表示されます。<br>
+        投稿はすべて公開されます。顔写真や個人情報はアップしないでください。
+        （<a href="/en/privacy/">プライバシーポリシー</a>）
+      </p>
+      <button type="submit" class="btn btn-primary" id="submitBtn">投稿</button>
+      <p id="formMsg" class="formmsg" role="status"></p>
+    </form>
+
+    <!-- ── 올라온 글 ── -->
+    <div id="list" class="postlist"><p class="loading">読み込み中…</p></div>
+    <button id="moreBtn" type="button" class="btn btn-ghost" style="display:none">もっと見る</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="/assets/logo-full.webp?v=1" alt="" width="52" height="50">
+      <span>Oreum Games</span>
+    </div>
+    <p class="footer-motto">Oreum Games keeps climbing</p>
+    <nav class="footer-nav" aria-label="フッターメニュー" style="row-gap:14px">
+      <a href="/en/support/">サポート</a>
+      <a href="/en/privacy/">プライバシーポリシー</a>
+      <button type="button" class="js-mail mailbtn" data-u="cyjcyj27" data-d="gmail.com" data-go="gmail">広告・提携</button>
+    </nav>
+    <p class="footer-license" style="margin:0;max-width:760px;font-size:15px;line-height:1.7;color:var(--muted);text-align:left">Oreum Games のゲームのプレイ画面や動画は、無料で商用利用できます。配信したり、動画にしてアップロードしたりしても大丈夫です。ただし、ゲームのファイルや絵、音楽を切り離して再アップロードしたり販売したりすることはできません。楽しんでいただけたら、ぜひまわりの人にもシェアしてください。 <button type="button" class="mailbtn" id="ogShare" style="display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:6px 14px;border-radius:999px;border:1px solid currentColor;font-size:15px;font-weight:700;color:var(--green-lit);background:none;cursor:pointer;vertical-align:middle">シェア</button></p>
+    <script>(function(){var b=document.getElementById('ogShare');if(!b)return;b.addEventListener('click',function(){var u=location.origin+location.pathname,t="Oreum Games 無料ゲーム";if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return;}var done=function(){var d=document.createElement('div');d.textContent="リンクをコピーしました";d.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1f2a22;color:#fff;padding:12px 20px;border-radius:18px;font-size:16px;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.3)';document.body.appendChild(d);setTimeout(function(){d.remove();},1800);};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt(t,u);});else prompt(t,u);});})();</script>
+    <div class="footer-counts" style="margin:0"><span class="count-pill" id="visitCount" hidden></span><span class="count-pill" id="playTime" hidden></span></div>
+    <p class="copy">oreumgames.com © 2026 Oreum Games All rights reserved</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  // ────────────────────────────────────────────────────────────
+  // 저장소 주소 — Supabase에서 받은 값 두 줄을 여기에 넣으면 게시판이 살아납니다.
+  // 이 두 값은 공개되어도 안전한 값입니다 (읽기·쓰기 권한은 서버 쪽 규칙이 지킵니다).
+  // ────────────────────────────────────────────────────────────
+  var SUPABASE_URL = 'https://yefzzvtipsygqlvkaesx.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_qERx6ADFGxFDCjwc0O2cUg_b5EE6WPR';
+
+  var PAGE = 50;                 // 한 번에 보여줄 글 수 (사장님 2026-10-14 "50개로")
+  var MAX_MB = 6;                // 고를 수 있는 원본 사진 크기
+  var MAX_SIDE = 1400;           // 올리기 전에 이만큼으로 줄입니다 (저장공간 절약)
+
+  var $ = function (id) { return document.getElementById(id); };
+  var db = null, busy = false, picked = null, previewUrl = null;
+  var loading = false, cursor = null, seen = {}, runId = 0;
+
+  if (SUPABASE_URL && SUPABASE_KEY && window.supabase) {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    window.OREUM_DB = db;          // 사진 확대·댓글(board-extra.js)이 같이 씁니다
+  } else {
+    $('setupNote').style.display = 'block';
+  }
+
+  // ── 글자수 세기 ──
+  $('body').addEventListener('input', function () {
+    $('count').textContent = this.value.length;
+  });
+
+  // ── 사진 고르기 ──
+  $('photo').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (f.size > MAX_MB * 1024 * 1024) {
+      // 먼저 고른 사진이 남아 있으면, 새 사진이 거부된 줄 모르고 옛 사진이 올라갑니다
+      say('画像が大きすぎます（' + MAX_MB + 'MBまで）', true);
+      this.value = ''; $('removePhoto').click();
+      return;
+    }
+    picked = f;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(f);
+    $('previewImg').src = previewUrl;
+    $('preview').hidden = false;
+    $('pickLabel').textContent = '📷 別の画像を添付';
+    say('');
+  });
+  $('removePhoto').addEventListener('click', function () {
+    picked = null; $('photo').value = '';
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    $('preview').hidden = true;
+    $('pickLabel').textContent = '📷 画像を添付';
+  });
+
+  // ── 사진 줄이기 — 큰 사진을 그대로 올리면 저장공간이 금방 찹니다 ──
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var sc = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
+        var w = Math.round(img.width * sc), h = Math.round(img.height * sc);
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        cv.toBlob(function (b) { resolve(b || file); }, 'image/webp', 0.82);
+      };
+      // 브라우저가 못 여는 형식(아이폰 HEIC 등)을 그대로 올리면 깨진 그림으로 보입니다
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('badimage')); };
+      img.src = url;
+    });
+  }
+
+  function say(msg, bad) {
+    var el = $('formMsg');
+    el.textContent = msg || '';
+    el.className = 'formmsg' + (bad ? ' bad' : '');
+  }
+
+  // ── 글 올리기 ──
+  $('writeBox').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var body = $('body').value.trim();
+    var pw = $('pw').value.trim();
+    if (!body && !picked) {
+      /* 한국어판과 같은 이유 — 단추 아래 안내글은 폰에서 안 보인다 */
+      alert('画像かひとことを入れてください');
+      say('画像か文章を入れてください', true);
+      try { $('body').focus(); } catch (e) {}
+      return;
+    }
+    if (body.length > 200) { say('200文字までです', true); return; }
+    if (pw.length < 2 || pw.length > 8) {
+      /* 한국어판과 같은 이유 — 단추 아래 안내글은 폰에서 안 보인다 */
+      alert('2文字以上のパスワードを入れてください');
+      say('あとで削除できるよう、パスワード（2〜8文字）を入れてください', true);
+      try { $('pw').focus(); } catch (e) {}
+      return;
+    }
+    if (!db) { say('今は投稿できません。上のお知らせをご覧ください。', true); return; }
+
+    busy = true; $('submitBtn').disabled = true; say('投稿中…');
+    var path = null;
+
+    Promise.resolve()
+      .then(function () { return picked ? shrink(picked) : null; })
+      .then(function (blob) {
+        if (!blob) return null;
+        path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.webp';
+        return db.storage.from('board').upload(path, blob, { contentType: 'image/webp' })
+          .then(function (r) { if (r.error) throw r.error; });
+      })
+      .then(function () {
+        return db.rpc('create_post', {
+          p_nick: $('nick').value.trim() || null,
+          p_body: body,
+          p_image: path,
+          p_pw: pw
+        });
+      })
+      .then(function (r) {
+        if (r.error) throw r.error;
+        $('body').value = ''; $('pw').value = ''; $('count').textContent = '0';
+        $('removePhoto').click();
+        say('投稿しました！');
+        cursor = null; seen = {}; runId++; loading = false; load();
+      })
+      .catch(function (err) {
+        if (err && err.message === 'badimage') {
+          say('この画像形式は開けません。別の画像を選んでください。', true);
+        } else {
+          say('投稿できませんでした。少したってからもう一度お試しください。', true);
+        }
+        console.error(err);
+      })
+      .then(function () { busy = false; $('submitBtn').disabled = false; });
+  });
+
+  // ── 화면에 글자를 그대로 박아 넣습니다 (붙여넣은 주소가 눌리지 않게) ──
+  // 접속 IP 앞 두 자리 — (121.165) 꼴. 옛 글은 없어서 빈칸
+  function ipTag(t) { return t ? '<span class="iptag">(' + esc(t) + ')</span>' : ''; }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  // 주소처럼 보이는 부분은 눌리지 않는 회색 글씨로 표시합니다
+  var URLISH = /((?:https?:\/\/|www\.)[^\s]+|[\w.-]+\.(?:com|net|org|kr|io|me|co|gg|xyz|shop|store|link|site)(?:\/[^\s]*)?)/gi;
+  function bodyHtml(text) {
+    // 줄바꿈을 <br>로 바꾸기 전에 주소부터 표시해야 다음 줄까지 딸려 들어가지 않습니다
+    return esc(text)
+      .replace(URLISH, '<span class="deadlink" title="この掲示板ではリンクは押せません">$1</span>')
+      .replace(/\n/g, '<br>');
+  }
+  /* 디시처럼 올린 시각을 그대로: 09.22 11:38:30 (올해가 아니면 2025.09.22 11:38:30) (사장님 2026-09-23) */
+  function when(iso) {
+    var t = new Date(iso), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var d = p(t.getMonth() + 1) + '.' + p(t.getDate()) + ' ' + p(t.getHours()) + ':' + p(t.getMinutes()) + ':' + p(t.getSeconds());
+    return (t.getFullYear() === new Date().getFullYear() ? '' : t.getFullYear() + '.') + d;
+  }
+
+  /* 24시간 안에 올라온 글에만 NEW 를 붙인다(사장님 2026-09-16 "24시간이내 새글한정") */
+  function isNew(iso) { return Date.now() - new Date(iso).getTime() < 24 * 60 * 60 * 1000; }
+
+  function imgUrl(path) {
+    return db.storage.from('board').getPublicUrl(path).data.publicUrl;
+  }
+
+  /* 목록형 — 제목 줄만 보이고 누르면 펼쳐진다. 글에 제목 칸이 없어 본문 첫 줄을 쓴다 */
+  function titleOf(p) {
+    var t = String(p.body || '').split(String.fromCharCode(10))[0].trim();
+    return t || (p.image_path ? '画像' : '');
+  }
+
+  /* 글 조회수 — 펼칠 때마다 1 올린다(같은 사람이 여러 번 봐도 센다). 화면에는 안 띄운다.
+     숫자는 post_views 표에만 있고 방문자는 못 읽는다(사장님 2026-10-14) */
+  function bumpView(id) {
+    if (!db || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    db.rpc('bump_post_view', { p_id: id }).then(function () {}, function () {});
+  }
+
+  function render(rows) {
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (p) {
+      var el = document.createElement('article');
+      el.className = 'post';
+      el.innerHTML =
+        '<button class="row-head" type="button" aria-expanded="false">' +
+          '<span class="ttl">' + esc(titleOf(p)) + '</span>' +
+          (p.image_path ? '<span class="pic" aria-hidden="true">📷</span>' : '') +
+          '<span class="by">' + (p.nick ? esc(p.nick) : 'Lulu') + ipTag(p.ip_tag) + '</span>' +
+          '<span class="ago">' + when(p.created_at) + '</span>' +
+          (isNew(p.created_at) ? '<span class="new24">NEW</span>' : '') +
+        '</button>' +
+        '<div class="row-body" hidden>' +
+          '<p class="byline">' + (p.nick ? esc(p.nick) : 'Lulu') + ipTag(p.ip_tag) + '</p>' +
+          (p.image_path ? '<img class="shot" loading="lazy" alt="スクリーンショット" src="' + esc(imgUrl(p.image_path)) + '">' : '') +
+          (p.body ? '<p class="text">' + bodyHtml(p.body) + '</p>' : '') +
+          '<p class="rowfoot"><button class="del" type="button">削除</button></p>' +
+        '</div>';
+      var head = el.querySelector('.row-head'), body = el.querySelector('.row-body');
+      head.addEventListener('click', function () {
+        var open = body.hidden;
+        body.hidden = !open;
+        el.classList.toggle('open', open);
+        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) bumpView(p.id);
+      });
+      el.querySelector('.del').addEventListener('click', function () { remove(p.id, el); });
+      if (window.BoardExtra) BoardExtra.attach(body, p.id);   // 사진 확대 + 댓글
+      frag.appendChild(el);
+    });
+    $('list').appendChild(frag);
+    // 댓글 수는 창을 열기 전에도 보여야 한다 — 이 묶음 것만 한 번에 조회
+    if (window.BoardExtra && BoardExtra.prime) {
+      BoardExtra.prime(rows.map(function (p) { return p.id; }));
+    }
+  }
+
+  function remove(id, el) {
+    /* 숫자가 화면에 그대로 보이지 않게 가려서 받는다(askpin.js) */
+    var ask = window.askPin ? askPin('投稿したときのパスワードを入れてください')
+                            : Promise.resolve(prompt('投稿したときのパスワードを入れてください'));
+    ask.then(function (pw) {
+      if (pw === null) return;
+      db.rpc('delete_post', { p_id: id, p_pw: String(pw).trim() }).then(function (r) {
+        if (r.error) { alert('削除できませんでした'); return; }
+        if (r.data === true) { el.remove(); }
+        else { alert('パスワードが違います'); }
+      });
+    });
+  }
+
+  // 글을 지우거나 새 글이 올라와도 어긋나지 않도록, 몇 번째인지가 아니라
+  // "마지막으로 본 글보다 이전 것"을 기준으로 다음 쪽을 불러옵니다.
+  function load() {
+    if (!db) { $('list').innerHTML = '<p class="loading">投稿を読み込めませんでした。上のお知らせをご覧ください。</p>'; return; }
+    if (loading) return;                       // 두 번 눌러도 한 번만 불러옵니다
+    loading = true;
+    var first = cursor === null;
+    var myRun = ++runId;              // 이 요청의 순번
+    var q = db.from('posts').select('id,created_at,nick,body,image_path,ip_tag')
+      .order('created_at', { ascending: false }).limit(PAGE);
+    if (cursor) q = q.lt('created_at', cursor);
+    q.then(function (r) {
+      // 기다리는 사이에 글을 올려 목록을 새로 그렸다면, 늦게 온 이 응답은 버립니다
+      if (myRun !== runId) return;
+      loading = false;
+      if (r.error) {
+        // 이미 보고 있던 글은 지우지 않습니다.
+        // 첫 로딩이 실패하면 「더 보기」가 숨어 있어서 누를 것이 없었습니다 — 눌러서 다시 받게 합니다.
+        if (first) $('list').innerHTML = '<p class="loading">投稿を読み込めませんでした。</p>';
+        $('moreBtn').textContent = 'もう一度';
+        $('moreBtn').style.display = 'block';
+        return;
+      }
+      $('moreBtn').textContent = 'もっと見る';
+      var rows = (r.data || []).filter(function (p) { return !seen[p.id]; });
+      rows.forEach(function (p) { seen[p.id] = 1; });
+      if (first) $('list').innerHTML = '';
+      if (first && !rows.length) {
+        $('list').innerHTML = '<p class="loading">まだ投稿がありません。最初の投稿をどうぞ！</p>';
+        $('moreBtn').style.display = 'none';
+        return;
+      }
+      render(rows);
+      if (r.data && r.data.length) cursor = r.data[r.data.length - 1].created_at;
+      $('moreBtn').style.display = (r.data && r.data.length === PAGE) ? 'block' : 'none';
+    });
+  }
+  $('moreBtn').addEventListener('click', load);
+  load();
+})();
+</script>
+
+<script src="/assets/visit.js?v=21" defer></script>
+<!-- 방문 집계 — 쿠키 없이, 페이지뷰(반복 방문 포함)까지 Abacus로 셉니다 -->
+<script>
+(function(){
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol==='file:') return;
+  var b='https://abacus.jasoncameron.dev/hit/oreumgames/';
+  function h(k){ try{ fetch(b+k,{mode:'cors'}).catch(function(){}); }catch(e){} }
+  h('pageviews'); h('pv_board_ja');
+})();
+</script>
+<script src="/assets/board-extra.js?v=10" defer></script>
+<script src="/assets/askpin.js?v=2" defer></script>
+<script src="/assets/board-new.js?v=15" defer></script>
+<script src="/assets/mail.js" defer></script>
+<script src="/assets/install.js?v=7" defer></script>
+<script src="/assets/search.js?v=70" defer></script>
+</body>
+</html>
