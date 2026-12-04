@@ -1,7 +1,6 @@
-/* 대문·게임 소개 페이지: 홈리스 1999 스팀 가로 배너. 머리말 빈칸에 자리가 있으면 그 안, 없으면 메뉴 아래 한 줄 */
+/* 머리 메뉴가 있는 모든 페이지: 홈리스 1999 스팀 가로 배너. 머리말 빈칸에 자리가 있으면 그 안, 없으면 메뉴 아래 한 줄 */
 (function () {
-  var home = /^\/((en|ja|zh|pt|ru)\/)?(index\.html)?$/.test(location.pathname);
-  if (!(home || document.querySelector('.gp-cta')) || document.getElementById('hlSteamTop')) return;
+  if (document.getElementById('hlSteamTop')) return;
   var inner = document.querySelector('.site-header .header-inner'), nav = inner && inner.querySelector('.nav');
   if (!nav) return;
   var p = location.pathname, L = 'ko';
