@@ -1,19 +1,20 @@
-/* 게임 소개 페이지: 홈리스 1999 스팀 가로 배너. 머리말 빈칸에 자리가 있으면 그 안, 없으면 메뉴 아래 한 줄 */
+/* 대문·게임 소개 페이지: 홈리스 1999 스팀 가로 배너. 머리말 빈칸에 자리가 있으면 그 안, 없으면 메뉴 아래 한 줄 */
 (function () {
-  if (!document.querySelector('.gp-cta') || document.getElementById('hlSteamTop')) return;
+  var home = /^\/((en|ja|zh|pt|ru)\/)?(index\.html)?$/.test(location.pathname);
+  if (!(home || document.querySelector('.gp-cta')) || document.getElementById('hlSteamTop')) return;
   var inner = document.querySelector('.site-header .header-inner'), nav = inner && inner.querySelector('.nav');
   if (!nav) return;
   var p = location.pathname, L = 'ko';
   ['en', 'ja', 'zh', 'pt', 'ru'].forEach(function (k) { if (p.indexOf('/' + k + '/') === 0) L = k; });
   var T = {
-    ko: ['koreana', '출시 예정', '1999년 서울역, 바닥에서 다시 시작한다', '2026년 12월 17일 스팀 출시', '찜 목록에 추가'],
+    ko: ['', '출시 예정', '1999년 서울역, 바닥에서 다시 시작한다', '2026년 12월 17일 스팀 출시', '찜 목록에 추가'],
     en: ['english', 'Coming Soon', 'Seoul Station, 1999. Starting from the bottom.', '', 'Add to your wishlist'],
     ja: ['japanese', '近日登場', '1999年ソウル駅、どん底からもう一度', '', 'ウィッシュリストに追加'],
     zh: ['schinese', '即将推出', '1999年首尔站，从最底层重新开始', '', '添加至您的愿望单'],
     pt: ['brazilian', 'Em breve', 'Estação de Seul, 1999. Recomeçando do fundo do poço', '', 'Adicionar à lista de desejos'],
     ru: ['russian', 'Скоро', 'Сеульский вокзал, 1999 год. Начать с самого дна', '', 'Добавить в желаемое']
   }[L];
-  var url = 'https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=' + T[0] + '&utm_source=oreumgames&utm_medium=banner';
+  var url = 'https://store.steampowered.com/app/5484800/HOMELESS_1999/?' + (T[0] ? 'l=' + T[0] + '&' : '') + 'utm_source=oreumgames&utm_medium=banner';
   var css =
     '#hlSteamTop{flex:1 1 0;min-width:0;max-width:760px;margin:8px auto;padding:7px 14px 7px 7px;border-radius:12px;display:flex;gap:14px;align-items:center;color:#fff;text-decoration:none;background:linear-gradient(135deg,#1b2838,#2a475e)}' +
     '#hlSteamTop:hover{filter:brightness(1.08)}' +
