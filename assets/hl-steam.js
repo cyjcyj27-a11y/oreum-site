@@ -6,7 +6,7 @@
   var p = location.pathname, L = 'ko';
   ['en', 'ja', 'zh', 'pt', 'ru'].forEach(function (k) { if (p.indexOf('/' + k + '/') === 0) L = k; });
   var T = {
-    ko: ['', '출시 예정', '1999년 서울역, 바닥에서 다시 시작한다', '2026년 12월 17일 스팀 출시', '찜 목록에 추가'],
+    ko: ['koreana', '출시 예정', '1999년 서울역, 바닥에서 다시 시작한다', '2026년 12월 17일 스팀 출시', '찜 목록에 추가'],
     en: ['english', 'Coming Soon', 'Seoul Station, 1999. Starting from the bottom.', '', 'Add to your wishlist'],
     ja: ['japanese', '近日登場', '1999年ソウル駅、どん底からもう一度', '', 'ウィッシュリストに追加'],
     zh: ['schinese', '即将推出', '1999年首尔站，从最底层重新开始', '', '添加至您的愿望单'],
