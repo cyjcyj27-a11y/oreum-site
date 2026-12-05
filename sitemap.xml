@@ -6061,8 +6061,12 @@
     <loc>https://oreumgames.com/news/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -6070,8 +6074,12 @@
     <loc>https://oreumgames.com/en/news/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/"/>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -9774,5 +9782,135 @@
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/zh/news/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/ja/news/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/pt/news/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/ru/news/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/news/homeless1999-yahoo-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/en/news/homeless1999-yahoo-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/zh/news/homeless1999-yahoo-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/ja/news/homeless1999-yahoo-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/pt/news/homeless1999-yahoo-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oreumgames.com/ru/news/homeless1999-yahoo-japan/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oreumgames.com/en/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://oreumgames.com/zh/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://oreumgames.com/ja/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oreumgames.com/pt/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oreumgames.com/ru/news/homeless1999-yahoo-japan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oreumgames.com/news/homeless1999-yahoo-japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
