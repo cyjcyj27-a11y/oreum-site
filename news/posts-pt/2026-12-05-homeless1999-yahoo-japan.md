@@ -34,4 +34,4 @@ O Gamespark também publicou a mesma matéria em uma [edição em inglês](https
 
 Os 24 e-mails para veículos coreanos ainda não tiveram resposta.
 
-HOMELESS 1999 chega à Steam no dia 17 de dezembro. Se você adicionar o jogo à lista de desejos na [página da loja na Steam](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=brazilian), mais gente fica sabendo dele.
+HOMELESS 1999 chega à Steam no dia 17 de dezembro. Se você adicionar o jogo à lista de desejos na [**página da loja na Steam**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=brazilian), mais gente fica sabendo dele.

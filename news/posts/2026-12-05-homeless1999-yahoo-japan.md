@@ -34,4 +34,4 @@ Gamespark은 같은 기사를 [영문판](https://en.gamespark.jp/article/2026/1
 
 한국 매체 24통은 아직 소식이 없다.
 
-홈리스1999는 12월 17일 스팀에 나온다. [스팀 상점 페이지](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=koreana)에서 찜하기(wishlist)를 눌러주면 좀더 많은 사람들에게 알려진다.
+홈리스1999는 12월 17일 스팀에 나온다. [**스팀 상점 페이지**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=koreana)에서 찜하기(wishlist)를 눌러주면 좀더 많은 사람들에게 알려진다.

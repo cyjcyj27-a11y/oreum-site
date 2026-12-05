@@ -34,4 +34,4 @@ Gamespark also put out the same article in an [English edition](https://en.games
 
 The 24 emails to Korean outlets have had no news yet.
 
-HOMELESS 1999 comes out on Steam on December 17. If you add it to your wishlist on the [Steam store page](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=english), more people get to hear about it.
+HOMELESS 1999 comes out on Steam on December 17. If you add it to your wishlist on the [**Steam store page**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=english), more people get to hear about it.

@@ -34,4 +34,4 @@ Gamespark は同じ記事を[英語版](https://en.gamespark.jp/article/2026/12/
 
 韓国のメディアに送った24通は、まだ音沙汰がない。
 
-HOMELESS 1999 は12月17日に Steam で出る。[Steam ストアページ](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=japanese)でウィッシュリストに入れてもらえると、もう少し多くの人に知ってもらえる。
+HOMELESS 1999 は12月17日に Steam で出る。[**Steam ストアページ**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=japanese)でウィッシュリストに入れてもらえると、もう少し多くの人に知ってもらえる。

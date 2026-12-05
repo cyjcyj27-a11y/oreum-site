@@ -232,6 +232,8 @@ ARTICLE_STYLE = """.note-page h1{ font-size:clamp(18px,2.4vw,24px); line-height:
 .note-page p > strong:only-child{ font-size:calc(1em + 2pt); }
 .note-page .note-big{ margin:26px 0 22px; font-size:clamp(30px,5.2vw,48px); line-height:1.25; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
 .note-page .gp-body a{ text-decoration:underline; text-underline-offset:3px; }
+.note-page .gp-body a > strong{ color:#2e7d32; font-weight:900; }
+.note-page .gp-body a:has(> strong){ color:#2e7d32; }
 .note-page .gp-cta{ margin-top:30px; }
 .note-page .note-list{ margin:12px 0 14px; padding-left:1.3em; font-size:17px; line-height:1.75; }
 .note-page .note-list li{ margin:4px 0; }
