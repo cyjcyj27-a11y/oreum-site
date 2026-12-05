@@ -1,7 +1,7 @@
 ---
 slug: homeless1999-yahoo-japan
 date: 2026-12-05
-cover: /assets/news/1205-homeless-yahoo-japan.webp
+cover: /assets/news/1205-homeless-yahoo-japan-b.webp
 title: 인디게임 HOMELESS 1999가 야후 재팬 뉴스에 실렸다
 desc: 혼자 만든 인디게임 홈리스1999가 일본 게임 매체 Game*Spark 기사로 소개되고 야후 재팬 뉴스에 그대로 실렸다. 보도자료를 보낸 과정, 기사가 다룬 내용, 그 뒤 스팀 찜 숫자가 어떻게 움직였는지 적은 인디게임 개발 기록.
 keywords: 홈리스1999, 인디게임, 인디게임 개발, 스팀 인디게임, 스팀 찜, 인디게임 보도자료, 야후 재팬, AI 게임 개발
@@ -10,7 +10,7 @@ keywords: 홈리스1999, 인디게임, 인디게임 개발, 스팀 인디게임,
 
 일본에서 제일 큰 포털의 뉴스 칸에 오름게임즈가 만든 게임 이름이 걸린 것이다.
 
-![야후 재팬 뉴스에 실린 홈리스1999 기사 화면](/assets/news/1205-homeless-yahoo-japan.webp)
+![야후 재팬 뉴스에 실린 홈리스1999 기사 화면](/assets/news/1205-homeless-yahoo-japan-b.webp)
 
 스팀 상점 페이지 심사가 끝난 날이 12월 4일이다. 신청하고 15일이 걸렸다.
 

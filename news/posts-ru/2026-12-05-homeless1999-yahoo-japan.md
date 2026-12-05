@@ -1,7 +1,7 @@
 ---
 slug: homeless1999-yahoo-japan
 date: 2026-12-05
-cover: /assets/news/1205-homeless-yahoo-japan.webp
+cover: /assets/news/1205-homeless-yahoo-japan-b.webp
 title: Инди-игра HOMELESS 1999 попала в новости Yahoo! Japan
 desc: Инди-игру HOMELESS 1999, сделанную в одиночку, представило японское игровое издание Game*Spark, и эта статья без изменений вышла в новостях Yahoo! Japan. Запись об инди-разработке: как рассылался пресс-релиз, о чём написали в статье и как после этого менялось число добавлений в список желаемого в Steam.
 keywords: HOMELESS 1999, инди-игра, разработка инди-игр, инди-игра в Steam, список желаемого Steam, пресс-релиз игры, Yahoo Japan, разработка игр с ИИ
@@ -10,7 +10,7 @@ keywords: HOMELESS 1999, инди-игра, разработка инди-игр
 
 В новостной ленте самого большого портала Японии оказалось название игры, которую сделала Oreum Games.
 
-![Статья о HOMELESS 1999 в новостях Yahoo! Japan](/assets/news/1205-homeless-yahoo-japan.webp)
+![Статья о HOMELESS 1999 в новостях Yahoo! Japan](/assets/news/1205-homeless-yahoo-japan-b.webp)
 
 Страница в магазине Steam прошла проверку 4 декабря. С момента заявки прошло 15 дней.
 

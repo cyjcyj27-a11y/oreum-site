@@ -1,7 +1,7 @@
 ---
 slug: homeless1999-yahoo-japan
 date: 2026-12-05
-cover: /assets/news/1205-homeless-yahoo-japan.webp
+cover: /assets/news/1205-homeless-yahoo-japan-b.webp
 title: インディーゲーム HOMELESS 1999 が Yahoo!ニュースに載った
 desc: 一人で作ったインディーゲーム HOMELESS 1999 が日本のゲームメディア Game*Spark の記事で紹介され、Yahoo!ニュースにもそのまま掲載された。プレスリリースを送った経緯、記事が取り上げた内容、その後 Steam のウィッシュリストの数がどう動いたかを書いたインディーゲーム開発の記録。
 keywords: HOMELESS 1999, インディーゲーム, インディーゲーム開発, 個人開発, Steam, ウィッシュリスト, プレスリリース, Yahoo!ニュース, AI ゲーム開発
@@ -10,7 +10,7 @@ keywords: HOMELESS 1999, インディーゲーム, インディーゲーム開�
 
 日本でいちばん大きいポータルのニュース欄に、Oreum Games が作ったゲームの名前が出たのだ。
 
-![Yahoo!ニュースに載った HOMELESS 1999 の記事の画面](/assets/news/1205-homeless-yahoo-japan.webp)
+![Yahoo!ニュースに載った HOMELESS 1999 の記事の画面](/assets/news/1205-homeless-yahoo-japan-b.webp)
 
 Steam ストアページの審査が終わったのが12月4日だ。申請してから15日かかった。
 

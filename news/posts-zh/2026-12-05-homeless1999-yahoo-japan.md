@@ -1,7 +1,7 @@
 ---
 slug: homeless1999-yahoo-japan
 date: 2026-12-05
-cover: /assets/news/1205-homeless-yahoo-japan.webp
+cover: /assets/news/1205-homeless-yahoo-japan-b.webp
 title: 独立游戏 HOMELESS 1999 登上了日本雅虎新闻
 desc: 一个人做的独立游戏 HOMELESS 1999 被日本游戏媒体 Game*Spark 报道，这篇报道又原样登上了日本雅虎新闻。这是一篇独立游戏开发记录，写了新闻稿是怎么发出去的、报道写了什么、之后 Steam 愿望单的数字怎么变化。
 keywords: HOMELESS 1999, 独立游戏, 独立游戏开发, Steam 独立游戏, Steam 愿望单, 游戏新闻稿, 日本雅虎, AI 游戏开发
@@ -10,7 +10,7 @@ keywords: HOMELESS 1999, 独立游戏, 独立游戏开发, Steam 独立游戏, S
 
 在日本最大的门户网站的新闻栏里，挂上了 Oreum Games 做的游戏的名字。
 
-![登在日本雅虎新闻上的 HOMELESS 1999 报道页面](/assets/news/1205-homeless-yahoo-japan.webp)
+![登在日本雅虎新闻上的 HOMELESS 1999 报道页面](/assets/news/1205-homeless-yahoo-japan-b.webp)
 
 Steam 商店页面通过审核是在12月4日。从申请算起花了15天。
 

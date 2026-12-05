@@ -1,7 +1,7 @@
 ---
 slug: homeless1999-yahoo-japan
 date: 2026-12-05
-cover: /assets/news/1205-homeless-yahoo-japan.webp
+cover: /assets/news/1205-homeless-yahoo-japan-b.webp
 title: O jogo indie HOMELESS 1999 saiu no Yahoo! Japan Notícias
 desc: O jogo indie HOMELESS 1999, feito por uma pessoa só, foi apresentado em uma matéria do site japonês de games Game*Spark, e a matéria saiu igual no Yahoo! Japan Notícias. Um registro de desenvolvimento indie sobre como o comunicado de imprensa foi enviado, o que a matéria contou e como os números da lista de desejos da Steam se mexeram depois.
 keywords: HOMELESS 1999, jogo indie, desenvolvimento de jogos indie, jogo indie Steam, lista de desejos Steam, comunicado de imprensa de jogo, Yahoo Japan, jogo feito com IA
@@ -10,7 +10,7 @@ No dia 5 de dezembro, à 0h45 da madrugada, saiu uma matéria sobre HOMELESS 199
 
 O nome de um jogo feito pela Oreum Games apareceu na seção de notícias do maior portal do Japão.
 
-![A matéria de HOMELESS 1999 como apareceu no Yahoo! Japan Notícias](/assets/news/1205-homeless-yahoo-japan.webp)
+![A matéria de HOMELESS 1999 como apareceu no Yahoo! Japan Notícias](/assets/news/1205-homeless-yahoo-japan-b.webp)
 
 A página da loja na Steam passou na análise no dia 4 de dezembro. Levou 15 dias desde o pedido.
 
