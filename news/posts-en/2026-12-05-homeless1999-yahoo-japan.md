@@ -28,8 +28,6 @@ The convenience store girl was in there too. That she can't stand you while you 
 
 The end of the article is about the person who made it. Someone who couldn't write a single line of code made 100 games by asking AI, and this is the first one on Steam. A human decided the subject, the story and the direction, and AI did the music, the art, the coding and the translation. All of that was printed just as it is written on the store page.
 
-I run a small business, and this year the economy was so bad that my income went negative. I made this game picturing myself ending up homeless. I didn't hide that when I sent the release, and that went into the article as well. I thought saying it was made with AI would get me cursed at first. The article wrote it all down calmly.
-
 ## More places picked it up
 
 Gamespark also put out the same article in an [English edition](https://en.gamespark.jp/article/2026/12/05/3012.html). Sites outside Japan picked the article up too. This was the first time I saw that being covered in one place doesn't end there. It spreads sideways.

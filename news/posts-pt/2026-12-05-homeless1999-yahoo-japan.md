@@ -28,8 +28,6 @@ A história da moça da loja de conveniência também estava lá. Que ela não s
 
 O fim da matéria fala de quem fez o jogo. Uma pessoa que não sabia escrever uma linha de código fez 100 jogos perguntando para a IA, e este é o primeiro na Steam. O tema, a história e a direção foram decididos por uma pessoa, e a música, a arte, o código e a tradução foram feitos pela IA. Tudo isso saiu como está escrito na página da loja.
 
-Sou autônomo, e este ano a economia foi tão ruim que minha renda ficou negativa. Fiz este jogo imaginando eu mesmo virando sem-teto. Não escondi isso quando mandei o comunicado, e isso também entrou na matéria. Achei que, ao dizer que foi feito com IA, a primeira coisa que viria seria xingamento. A matéria contou tudo com calma.
-
 ## Mais lugares republicaram
 
 O Gamespark também publicou a mesma matéria em uma [edição em inglês](https://en.gamespark.jp/article/2026/12/05/3012.html). Sites de fora do Japão também republicaram a matéria. Foi a primeira vez que vi que sair em um lugar não termina ali. A coisa se espalha para os lados.
