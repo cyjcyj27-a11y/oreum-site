@@ -32,6 +32,8 @@ Steam ストアページの審査が終わったのが12月4日だ。申請し�
 
 Gamespark は同じ記事を[英語版](https://en.gamespark.jp/article/2026/12/05/3012.html)でも出した。日本の外のサイトもこの記事を取り上げた。ひとつのところに載ったらそこで終わりではなく、横に広がっていくのを初めて見た。
 
+英語のゲームニュースサイト [Pixel Herald](https://pixelherald.com/morning-save-point-gta-6-pc-hints-monster-hunter-on-switch-2-and-more/) にも短く載った。GTA6 のニュースを扱った記事のいちばん最後に、One more thing(もうひとつ)という見出しで HOMELESS 1999 が付いていた。1999年のソウル駅が舞台のホームレス人生シミュレーションが Steam に出るという紹介だった。こちらは Gamespark の記事を訳したものではなく、Steam ストアページを見て直接書いた記事だ。
+
 韓国のメディアに送った24通は、まだ音沙汰がない。
 
 HOMELESS 1999 は12月17日に Steam で出る。[**Steam ストアページ**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=japanese)でウィッシュリストに入れてもらえると、もう少し多くの人に知ってもらえる。

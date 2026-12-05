@@ -32,6 +32,8 @@ keywords: 홈리스1999, 인디게임, 인디게임 개발, 스팀 인디게임,
 
 Gamespark은 같은 기사를 [영문판](https://en.gamespark.jp/article/2026/12/05/3012.html)으로도 냈다. 일본 바깥의 사이트도 이 기사를 받아 썼다. 한 곳에 실리면 거기서 끝나는 게 아니라 옆으로 번진다는 걸 처음 봤다.
 
+영어 게임 뉴스 사이트 [Pixel Herald](https://pixelherald.com/morning-save-point-gta-6-pc-hints-monster-hunter-on-switch-2-and-more/)에도 짧게 실렸다. GTA6 소식을 다룬 기사 맨 끝에 하나 더(One more thing)라는 꼭지로 홈리스1999가 붙어 있었다. 1999년 서울역이 배경인 노숙 인생 시뮬레이션이 스팀에 나온다는 소개였다. 이쪽은 Gamespark 기사를 옮긴 게 아니라 스팀 상점 페이지를 보고 직접 쓴 글이다.
+
 한국 매체 24통은 아직 소식이 없다.
 
 홈리스1999는 12월 17일 스팀에 나온다. [**스팀 상점 페이지**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=koreana)에서 찜하기(wishlist)를 눌러주면 좀더 많은 사람들에게 알려진다.

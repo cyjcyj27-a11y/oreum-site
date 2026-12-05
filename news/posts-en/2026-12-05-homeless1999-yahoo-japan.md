@@ -32,6 +32,8 @@ The end of the article is about the person who made it. Someone who couldn't wri
 
 Gamespark also put out the same article in an [English edition](https://en.gamespark.jp/article/2026/12/05/3012.html). Sites outside Japan picked the article up too. This was the first time I saw that being covered in one place doesn't end there. It spreads sideways.
 
+It also got a short mention on [Pixel Herald](https://pixelherald.com/morning-save-point-gta-6-pc-hints-monster-hunter-on-switch-2-and-more/), an English-language game news site. At the very end of an article about GTA 6 news, HOMELESS 1999 was tacked on under a heading called One more thing. It introduced the game as a homeless life sim set at Seoul Station in 1999 that is coming to Steam. This one was not a rewrite of the Gamespark article. It was written straight from the Steam store page.
+
 The 24 emails to Korean outlets have had no news yet.
 
 HOMELESS 1999 comes out on Steam on December 17. If you add it to your wishlist on the [**Steam store page**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=english), more people get to hear about it.

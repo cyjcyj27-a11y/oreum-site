@@ -32,6 +32,8 @@ O fim da matéria fala de quem fez o jogo. Uma pessoa que não sabia escrever um
 
 O Gamespark também publicou a mesma matéria em uma [edição em inglês](https://en.gamespark.jp/article/2026/12/05/3012.html). Sites de fora do Japão também republicaram a matéria. Foi a primeira vez que vi que sair em um lugar não termina ali. A coisa se espalha para os lados.
 
+O jogo também teve uma menção curta no [Pixel Herald](https://pixelherald.com/morning-save-point-gta-6-pc-hints-monster-hunter-on-switch-2-and-more/), um site de notícias de games em inglês. Bem no fim de uma matéria sobre as novidades de GTA 6, HOMELESS 1999 apareceu em uma seção chamada One more thing (só mais uma coisa). A nota apresentava o jogo como uma simulação de vida de sem-teto ambientada na Estação de Seul em 1999 que está chegando à Steam. Esse texto não foi uma tradução da matéria do Gamespark. Foi escrito direto a partir da página da loja na Steam.
+
 Os 24 e-mails para veículos coreanos ainda não tiveram resposta.
 
 HOMELESS 1999 chega à Steam no dia 17 de dezembro. Se você adicionar o jogo à lista de desejos na [**página da loja na Steam**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=brazilian), mais gente fica sabendo dele.

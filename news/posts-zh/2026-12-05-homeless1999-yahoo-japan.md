@@ -32,6 +32,8 @@ Steam 商店页面通过审核是在12月4日。从申请算起花了15天。
 
 Gamespark 还把同一篇报道出了[英文版](https://en.gamespark.jp/article/2026/12/05/3012.html)。日本以外的网站也转载了这篇报道。我第一次看到，登上一个地方并不是到此为止，而是会往旁边传开。
 
+英文游戏新闻网站 [Pixel Herald](https://pixelherald.com/morning-save-point-gta-6-pc-hints-monster-hunter-on-switch-2-and-more/) 上也登了短短一段。在一篇讲 GTA6 消息的文章最后，有个叫 One more thing(还有一件事)的小栏目，HOMELESS 1999 就挂在那里。介绍说，一款以1999年首尔站为舞台的流浪人生模拟游戏要上 Steam 了。这一篇不是转译 Gamespark 的报道，而是直接看着 Steam 商店页面写的。
+
 发给韩国媒体的24封邮件，到现在还没有消息。
 
 HOMELESS 1999 将于12月17日在 Steam 上发售。在 [**Steam 商店页面**](https://store.steampowered.com/app/5484800/HOMELESS_1999/?l=schinese)点一下加入愿望单，就能让更多的人知道它。
