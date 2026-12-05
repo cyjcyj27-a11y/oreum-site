@@ -1,12 +1,12 @@
 ---
 slug: homeless1999-yahoo-japan
-date: 2026-12-05
+date: 2026-12-06
 cover: /assets/news/1205-homeless-yahoo-japan-b.webp
 title: O jogo indie HOMELESS 1999 saiu no Yahoo! Japan Notícias
-desc: O jogo indie HOMELESS 1999, feito por uma pessoa só, foi apresentado em uma matéria do site japonês de games Game*Spark, e a matéria saiu igual no Yahoo! Japan Notícias. Um registro de desenvolvimento indie sobre como o comunicado de imprensa foi enviado, o que a matéria contou e como os números da lista de desejos da Steam se mexeram depois.
+desc: O jogo indie HOMELESS 1999, feito por uma pessoa só, foi apresentado em uma matéria do site japonês de games Gamespark, e a matéria saiu igual no Yahoo! Japan Notícias. Um registro de desenvolvimento indie sobre como o comunicado de imprensa foi enviado, o que a matéria contou e como os números da lista de desejos da Steam se mexeram depois.
 keywords: HOMELESS 1999, jogo indie, desenvolvimento de jogos indie, jogo indie Steam, lista de desejos Steam, comunicado de imprensa de jogo, Yahoo Japan, jogo feito com IA
 ---
-No dia 5 de dezembro, à 0h45 da madrugada, saiu uma matéria sobre HOMELESS 1999 no site japonês de games [Game*Spark](http://www.gamespark.jp/article/2026/12/05/175707.html). A mesma matéria também saiu, igual, no [Yahoo! Japan Notícias](https://news.yahoo.co.jp/articles/fa899c4b1a350b7ad494d547bea53cdc6bbf540a).
+No dia 5 de dezembro, à 0h45 da madrugada, saiu uma matéria sobre HOMELESS 1999 no site japonês de games [Gamespark](http://www.gamespark.jp/article/2026/12/05/175707.html). A mesma matéria também saiu, igual, no [Yahoo! Japan Notícias](https://news.yahoo.co.jp/articles/fa899c4b1a350b7ad494d547bea53cdc6bbf540a).
 
 O nome de um jogo feito pela Oreum Games apareceu na seção de notícias do maior portal do Japão.
 
@@ -14,7 +14,7 @@ O nome de um jogo feito pela Oreum Games apareceu na seção de notícias do mai
 
 A página da loja na Steam passou na análise no dia 4 de dezembro. Levou 15 dias desde o pedido.
 
-Naquele fim de tarde mandei 24 e-mails para veículos coreanos. À noite mandei e-mail para oito veículos japoneses e, em outros seis, preenchi direto o formulário de sugestão de pauta. O Game*Spark era um desses seis formulários.
+Naquele fim de tarde mandei 24 e-mails para veículos coreanos. À noite mandei e-mail para oito veículos japoneses e, em outros seis, preenchi direto o formulário de sugestão de pauta. O Gamespark era um desses seis formulários.
 
 Eu não sei japonês. Pedi para o Claude passar o comunicado e os e-mails para o japonês e enviei. Dizem que, de 300 e-mails, um ou dois viram matéria, então eu não esperava nada. Mas algumas horas depois a matéria saiu.
 
@@ -32,7 +32,7 @@ Sou autônomo, e este ano a economia foi tão ruim que minha renda ficou negativ
 
 ## Mais lugares republicaram
 
-O Game*Spark também publicou a mesma matéria em uma [edição em inglês](https://en.gamespark.jp/article/2026/12/05/3012.html). Sites de fora do Japão também republicaram a matéria. Foi a primeira vez que vi que sair em um lugar não termina ali. A coisa se espalha para os lados.
+O Gamespark também publicou a mesma matéria em uma [edição em inglês](https://en.gamespark.jp/article/2026/12/05/3012.html). Sites de fora do Japão também republicaram a matéria. Foi a primeira vez que vi que sair em um lugar não termina ali. A coisa se espalha para os lados.
 
 Os 24 e-mails para veículos coreanos ainda não tiveram resposta.
 
