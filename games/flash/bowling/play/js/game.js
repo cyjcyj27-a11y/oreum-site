@@ -508,13 +508,14 @@
     }
     const sp = Math.max(5, Math.min(10.5, 4.2 + vy * 1250));
     const f = pts[0];
-    const ang = Math.atan2(last.x - f.x, f.y - last.y);
-    const a = Math.max(-0.08, Math.min(0.08, ang * 0.08));
-    // 휘어 밀면 훅
     const mid = pts[Math.floor(pts.length / 2)];
     const a1 = Math.atan2(mid.x - f.x, f.y - mid.y + 0.001), a2 = Math.atan2(last.x - mid.x, mid.y - last.y + 0.001);
-    let bend = a2 - a1;
-    if (Math.abs(bend) < 0.07) bend = 0;
+    // 조금 기울거나 휜 것은 곧은 것으로 본다 (엄지로 밀면 선이 저절로 기울고 끝이 휜다)
+    const dead = (v, d) => (Math.abs(v) <= d ? 0 : v - Math.sign(v) * d);
+    // 방향은 밀기 시작한 쪽으로 읽는다
+    const a = Math.max(-0.08, Math.min(0.08, dead(a1, 0.1) * 0.08));
+    // 끝을 일부러 크게 휘어 밀면 훅
+    const bend = dead(a2 - a1, 0.22);
     const h = Math.max(-1.3, Math.min(1.3, bend * 2.4)) * BALLS[G.players[G.cur].ball].hk;
     launch(sp, a, h);
   }
